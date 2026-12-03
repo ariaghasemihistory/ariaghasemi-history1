@@ -1,39 +1,48 @@
 # داشبورد تحویل کار — آریا قاسمی
 
-داشبورد تک‌صفحه‌ای (HTML ساده، بدون نیاز به build) برای تحویل کارهای benlifood.ir و deh.om به نفر بعدی.
+داشبورد تک‌صفحه‌ای (HTML ساده، بدون نیاز به build) برای تحویل کارهای benlifood.ir و deh.om.
 
-## راه‌اندازی روی GitHub Pages
+## ساختار پیشنهادی: دو مخزن
 
-فایل‌های zip در ریشهٔ این مخزن استخراج شده‌اند. این تغییرات ابتدا باید به GitHub ارسال و در شاخهٔ `main` ادغام شوند.
+| مخزن | نوع | محتوا |
+|---|---|---|
+| `ariaghasemihistory/ariaghasemi-history` | **Private** | همهٔ فایل‌های zip/rar/md دانلودی |
+| `ariaghasemihistory/ariaghasemihistory.github.io` | Public | فقط فایل‌های همین zip (داشبورد) |
 
-1. فایل‌های `index.html`، `vault-tool.html`، `.nojekyll` و `README.md` را commit و push کنید و تغییرات را با یک Pull Request به `main` ادغام کنید.
-2. در مخزن `ariaghirarena/ariaghasemi-history` به Settings ← Pages بروید و Source را روی **Deploy from a branch**، Branch را روی `main` و پوشه را روی `/ (root)` بگذارید و Save کنید.
-3. پس از اتمام استقرار، آدرس سایت در همان صفحهٔ Pages نمایش داده می‌شود؛ آدرس پیش‌فرض مورد انتظار `https://ariaghirarena.github.io/ariaghasemi-history/` است.
+چرا دو مخزن؟ GitHub Pages روی مخزن خصوصی فقط با اشتراک پولی (Pro) فعال می‌شود، و حتی آن موقع هم خود سایت عمومی است. پس داشبورد را در یک مخزن عمومی جدا می‌گذاریم (رمزها داخلش رمزنگاری‌شده‌اند) و فایل‌ها در مخزن خصوصی می‌مانند.
 
-> این مخزن عمومی است. محتوای منتشرشده را از نظر اطلاعات حساس بررسی کنید؛ صفحهٔ عمومی به رمز ورود محدود نمی‌شود.
+## قدم‌ها
+
+1. مخزن فایل‌ها را خصوصی کنید:
+   `ariaghasemi-history` ← Settings ← General ← پایین صفحه Danger Zone ← **Change visibility** ← Make private.
+   (اگر قبلاً Pages روی این مخزن روشن بوده، در Settings ← Pages آن را Unpublish کنید.)
+2. یک مخزن **عمومی** جدید با نام دقیق `ariaghasemihistory.github.io` بسازید.
+3. فایل‌های این zip را در ریشهٔ آن آپلود کنید: `index.html`، `vault-tool.html`، `.nojekyll`، `README.md`
+   (Add file ← Upload files ← Commit changes)
+4. Settings ← Pages ← Source: Deploy from a branch ← `main` و `/ (root)` ← Save.
+5. بعد از ۱ تا ۲ دقیقه: `https://ariaghasemihistory.github.io/`
 
 ## دکمه‌های دانلود
 
-دکمه‌ها به مخزن اصلی ذکرشده در فایل zip اشاره می‌کنند (`https://github.com/ariaghasemihistory/ariaghasemi-history/raw/main/<نام فایل>`)، نه لزوماً به این مخزن. فایل‌های زیر در zip داشبورد نیستند؛ برای کار کردن دکمه‌ها باید در مقصد لینک موجود باشند. اگر می‌خواهید از این مخزن دانلود شوند، فایل‌ها را اینجا آپلود کنید و آدرس لینک‌های مربوط در `index.html` را تغییر دهید.
+لینک‌ها به شکل `https://github.com/ariaghasemihistory/ariaghasemi-history/raw/main/<نام فایل>` هستند.
 
-فایل‌هایی که باید در ریشهٔ مخزن باشند:
+- اگر در همان مرورگر با حساب `ariaghasemihistory` (یا حسابی که Collaborator مخزن است) در github.com وارد شده باشید، فایل دانلود می‌شود.
+- اگر وارد نشده باشید، گیت‌هاب صفحهٔ 404 نشان می‌دهد و فایل دانلود نمی‌شود.
+- برای دسترسی نفر بعد بدون دادن رمز حساب: مخزن ← Settings ← Collaborators ← Add people.
+
+فایل‌هایی که باید در ریشهٔ مخزن خصوصی باشند:
 
 - arezoo-core-1.5.1.zip · arezoo-theme-1.5.1.zip · wp-elementor-studio-skill.zip
 - ARIAGH-AIWRITER-1.9.1.zip · ariagh-aiwriter-github-backup.zip · ARIAGH-AIWRITER-1.9.1-OWNER-Unlimited.zip
 - ARIAGH-BECHARKHOON-1.8.0.zip · ariagh-becharkhoon-github-backup-1.8.0.zip
 - PROJECT_MAP_visitor.md · ariagh-visitor-github-backup.zip
+- woo-digi.zip
+- ariagh-nazargive-2.0.1.zip · nazargive-backup-2.0.1.zip
 - sogand-repo-part1.rar · sogand-repo-part2.rar
 
-فایل‌های SEOlity از مخزن خصوصی `benlifoodplugindata/seolity-hub` دانلود می‌شوند و فقط برای کسی که دسترسی دارد باز می‌شوند.
+فایل‌های SEOlity از مخزن خصوصی `benlifoodplugindata/seolity-hub` دانلود می‌شوند.
 
 ## رمزها
 
-تب «رمزها و گیت‌هاب‌ها» با AES-256-GCM (کلید از PBKDF2-SHA256 با ۳۱۰٬۰۰۰ تکرار) رمزنگاری شده است؛ در کد صفحه هیچ رمزی به‌صورت متن ساده نیست.
-رمز باز کردن را جدا (حضوری یا پیام خصوصی) به نفر بعد بدهید و در این مخزن ننویسید.
-
-برای افزودن/ویرایش رمز یا عوض کردن رمز باز کردن: صفحهٔ `vault-tool.html` را روی سایت باز کنید
-(`https://ariaghirarena.github.io/ariaghasemi-history/vault-tool.html` پس از انتشار) و راهنمای همان صفحه را دنبال کنید.
-
-## نکتهٔ امنیتی
-
-چون این مخزن عمومی است، فایل `ARIAGH-AIWRITER-1.9.1-OWNER-Unlimited.zip` اگر در آن باشد برای همه قابل دانلود است، حتی اگر لینکش فقط داخل بخش رمزنگاری‌شده باشد. بهتر است این فایل را به یک مخزن خصوصی منتقل کنید.
+تب «رمزها و گیت‌هاب‌ها» با AES-256-GCM (کلید از PBKDF2-SHA256 با ۳۱۰٬۰۰۰ تکرار) رمزنگاری شده؛ در کد صفحه هیچ رمزی به‌صورت متن ساده نیست.
+رمز باز کردن را جدا به نفر بعد بدهید. برای ویرایش رمزها یا عوض کردن رمز باز کردن، `vault-tool.html` را روی سایت باز کنید.

@@ -1,0 +1,1199 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>داشبورد تحویل کار</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f766e'/><text x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='sans-serif'>AG</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f5f1; --panel:#ffffff; --panel-2:#f0eee8; --ink:#1c1b19; --muted:#6b6860; --line:#e3e0d8;
+  --accent:#0f766e; --accent-ink:#ffffff; --accent-soft:#e0f2ef;
+  --warn-bg:#fff6e0; --warn-line:#f1c36b; --warn-ink:#7a5300;
+  --danger-bg:#fdecec; --danger-line:#f0a3a3; --danger-ink:#8f1d1d;
+  --info-bg:#eaf2fd; --info-line:#a9c6f0; --info-ink:#1d4a8f;
+  --code-bg:#f3f1ec; --shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141413; --panel:#1d1c1a; --panel-2:#262522; --ink:#ecebe6; --muted:#a3a097; --line:#33312d;
+    --accent:#2dd4bf; --accent-ink:#06201d; --accent-soft:#16322f;
+    --warn-bg:#2e2512; --warn-line:#7a5a1c; --warn-ink:#f3cf83;
+    --danger-bg:#311818; --danger-line:#7c3434; --danger-ink:#f5b1b1;
+    --info-bg:#152238; --info-line:#2f4f80; --info-ink:#a9c8f5;
+    --code-bg:#262522; --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141413; --panel:#1d1c1a; --panel-2:#262522; --ink:#ecebe6; --muted:#a3a097; --line:#33312d;
+  --accent:#2dd4bf; --accent-ink:#06201d; --accent-soft:#16322f;
+  --warn-bg:#2e2512; --warn-line:#7a5a1c; --warn-ink:#f3cf83;
+  --danger-bg:#311818; --danger-line:#7c3434; --danger-ink:#f5b1b1;
+  --info-bg:#152238; --info-line:#2f4f80; --info-ink:#a9c8f5;
+  --code-bg:#262522; --shadow:none;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;font-size:15.5px;line-height:1.9;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;direction:ltr;unicode-bidi:isolate}
+code{background:var(--code-bg);padding:.1em .4em;border-radius:5px;word-break:break-word}
+h1,h2,h3{line-height:1.45;margin:0}
+.app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+/* sidebar */
+.side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--panel);border-left:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:18px}
+.brand{display:flex;gap:12px;align-items:center;padding:0 8px}
+.brand .logo{width:40px;height:40px;border-radius:11px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:800;font-size:15px;flex:none}
+.brand b{display:block;font-size:15px}
+.brand span{display:block;font-size:12.5px;color:var(--muted);line-height:1.5}
+nav.tabs{display:flex;flex-direction:column;gap:2px}
+nav.tabs .grp{font-size:11.5px;color:var(--muted);padding:12px 10px 4px;font-weight:700;letter-spacing:.02em}
+nav.tabs button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;font-size:14.5px;color:var(--ink)}
+nav.tabs button:hover{background:var(--panel-2)}
+nav.tabs button[aria-selected="true"]{background:var(--accent-soft);color:var(--accent);font-weight:700}
+nav.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.ti{width:22px;height:22px;flex:none;display:grid;place-items:center;border-radius:6px;background:var(--panel-2);font-size:11px;font-weight:800;color:var(--muted);overflow:hidden}
+.ti img{width:18px;height:18px;display:block}
+nav.tabs button[aria-selected="true"] .ti{background:var(--panel)}
+.side-foot{margin-top:auto;display:flex;gap:8px;align-items:center;padding:0 8px;font-size:12.5px;color:var(--muted)}
+.theme-btn{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:3px 10px;font-size:12.5px}
+/* main */
+main{min-width:0;padding:36px clamp(16px,4vw,56px) 80px;max-width:1040px;width:100%}
+section.tab{display:none}
+section.tab.on{display:block;animation:fade .2s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.head{display:flex;gap:16px;align-items:flex-start;margin-bottom:26px}
+.head .big{width:54px;height:54px;border-radius:14px;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;flex:none;font-weight:800;color:var(--accent);font-size:18px;overflow:hidden}
+.head .big img{width:34px;height:34px}
+.head h1{font-size:26px;font-weight:800}
+.head>div:last-child{min-width:0}
+.head p{margin:4px 0 0;color:var(--muted)}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.badge{white-space:nowrap;line-height:1.9;display:inline-block;font-size:12px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:1px 10px;color:var(--muted)}
+.badge.acc{border-color:transparent;background:var(--accent-soft);color:var(--accent);font-weight:700}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:16px;box-shadow:var(--shadow)}
+.card h2{font-size:18px;font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.card h3{font-size:15.5px;font-weight:700;margin:16px 0 4px}
+.card h2 .n{font-size:12px;background:var(--panel-2);color:var(--muted);border-radius:6px;padding:0 8px;font-weight:700}
+.card p{margin:6px 0}
+.card ul,.card ol{margin:6px 0;padding-inline-start:22px}
+.card li{margin:3px 0}
+.card li::marker{color:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.grid2 > .card{margin:0}
+/* downloads */
+.dl-list{display:grid;gap:10px}
+.dl{display:flex;align-items:center;gap:14px;padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:var(--bg)}
+.dl .ft{width:42px;height:42px;border-radius:9px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:10.5px;font-weight:800;flex:none;font-family:ui-monospace,monospace;text-transform:uppercase}
+.dl .meta{flex:1;min-width:0}
+.dl .meta b{display:block;font-size:14px;direction:ltr;text-align:right;font-family:ui-monospace,monospace;font-weight:600;overflow-wrap:anywhere}
+.dl .meta span{display:block;font-size:13px;color:var(--muted);line-height:1.6}
+.btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:13.5px;padding:7px 14px;border-radius:9px;white-space:nowrap;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn svg{width:15px;height:15px}
+/* callouts */
+.note{border:1px solid var(--info-line);background:var(--info-bg);color:var(--info-ink);border-radius:11px;padding:10px 14px;margin:10px 0;font-size:14.5px}
+.note.warn{border-color:var(--warn-line);background:var(--warn-bg);color:var(--warn-ink)}
+.note.danger{border-color:var(--danger-line);background:var(--danger-bg);color:var(--danger-ink)}
+.note b{font-weight:800}
+/* steps */
+ol.steps{list-style:none;padding:0;counter-reset:s;margin:8px 0}
+ol.steps>li{counter-increment:s;position:relative;padding-inline-start:38px;margin:10px 0}
+ol.steps>li::before{content:counter(s,persian);position:absolute;inset-inline-start:0;top:2px;width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:800;font-size:13px;display:grid;place-items:center;line-height:1}
+.path{display:inline;background:var(--panel-2);border-radius:6px;padding:.05em .45em;font-size:.95em}
+/* tables */
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{text-align:right;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-size:12.5px;color:var(--muted);font-weight:700;background:var(--panel-2)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:11px}
+/* code block */
+.cmd{display:flex;align-items:center;gap:8px;background:var(--code-bg);border:1px solid var(--line);border-radius:9px;padding:6px 6px 6px 12px;margin:8px 0;direction:ltr}
+.cmd code{min-width:0;background:none;padding:0;flex:1;overflow-x:auto;white-space:nowrap;font-size:13px}
+.copy{all:unset;cursor:pointer;font-size:12px;border:1px solid var(--line);background:var(--panel);border-radius:7px;padding:2px 10px;color:var(--muted);font-family:Vazirmatn,sans-serif;white-space:nowrap}
+.copy:hover{color:var(--ink)}
+.copy.ok{color:var(--accent);border-color:var(--accent)}
+/* timeline */
+.tl{list-style:none;padding:0;margin:8px 0;border-inline-start:2px solid var(--line)}
+.tl li{position:relative;padding:2px 18px 10px 0}
+.tl li::before{content:"";position:absolute;inset-inline-start:-6px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.tl b{direction:ltr;display:inline-block;font-family:ui-monospace,monospace;min-width:44px}
+/* home cards */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.tile{all:unset;cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px;display:flex;flex-direction:column;gap:6px;transition:border-color .15s,transform .15s}
+.tile:hover{border-color:var(--accent);transform:translateY(-1px)}
+.tile:focus-visible{outline:2px solid var(--accent)}
+.tile .tt{display:flex;align-items:center;gap:10px;font-weight:800}
+.tile p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.7}
+.check{list-style:none;padding:0!important}
+.check li{padding-inline-start:28px;position:relative}
+.check li::before{content:"";position:absolute;inset-inline-start:0;top:7px;width:16px;height:16px;border:2px solid var(--muted);border-radius:4px}
+/* vault */
+.lock{max-width:440px}
+.lock form{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.lock input{flex:1;min-width:180px;font:inherit;padding:8px 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);direction:ltr}
+.lock input:focus{outline:2px solid var(--accent);border-color:transparent}
+.err{color:var(--danger-ink);font-size:13.5px;margin-top:6px;min-height:1.5em}
+.secret{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.secret .val{font-family:ui-monospace,monospace;direction:ltr;unicode-bidi:isolate;background:var(--code-bg);padding:0 .4em;border-radius:5px}
+.acc-list{display:grid;gap:10px}
+.acc{border:1px solid var(--line);border-radius:11px;padding:12px 14px;background:var(--bg)}
+.acc .t{font-weight:800;margin-bottom:4px}
+.acc .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;margin:3px 0}
+.acc .row .k{color:var(--muted);min-width:64px;font-size:13px}
+.acc .nt{font-size:13px;color:var(--muted);margin-top:4px}
+.hidden{display:none!important}
+/* mobile */
+@media (max-width:900px){
+  .app{grid-template-columns:1fr}
+  .side{position:sticky;top:0;z-index:5;height:auto;flex-direction:column;gap:8px;padding:10px 0 0;border-left:0;border-bottom:1px solid var(--line)}
+  .brand{padding:0 16px}
+  .brand .logo{width:32px;height:32px;font-size:12px}
+  nav.tabs{flex-direction:row;overflow-x:auto;padding:0 12px 8px;scrollbar-width:none}
+  nav.tabs::-webkit-scrollbar{display:none}
+  nav.tabs .grp{display:none}
+  nav.tabs button{white-space:nowrap;padding:6px 10px;font-size:13.5px}
+  .side-foot{display:none}
+  main{padding:22px 16px 60px}
+  .head h1{font-size:21px}
+  .head .big{width:44px;height:44px}
+  .card{padding:16px}
+  .dl{flex-wrap:wrap}
+  .dl .btn{margin-inline-start:auto}
+}
+@media print{.side{display:none}.app{display:block}section.tab{display:block!important;page-break-after:always}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<aside class="side">
+  <div class="brand">
+    <div class="logo">AG</div>
+    <div><b>داشبورد تحویل کار</b><span>آریا قاسمی · بن‌لی‌فود و deh.om</span></div>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="بخش‌ها">
+    <button role="tab" data-tab="home"><span class="ti">⌂</span>شروع</button>
+    <div class="grp">افزونه‌ها</div>
+    <button role="tab" data-tab="seolity"><span class="ti">SE</span>افزونه SEOlity</button>
+    <button role="tab" data-tab="visitor"><span class="ti">VI</span>افزونه Visitor</button>
+    <button role="tab" data-tab="becharkhoon"><span class="ti">BC</span>افزونه بچرخون</button>
+    <button role="tab" data-tab="aiwriter"><span class="ti">AI</span>افزونه AI Writer</button>
+    <button role="tab" data-tab="woodigi"><span class="ti">WD</span>افزونه وودیجی</button>
+    <button role="tab" data-tab="nazargive"><span class="ti">NG</span>مدیریت مشتریان</button>
+    <div class="grp">سایت‌ها</div>
+    <button role="tab" data-tab="dehom"><span class="ti"><img src="https://www.google.com/s2/favicons?domain=deh.om&sz=64" alt="" onerror="this.replaceWith('DO')"></span>deh.om</button>
+    <button role="tab" data-tab="sogand"><span class="ti"><img src="https://www.google.com/s2/favicons?domain=sogandjewel.com&sz=64" alt="" onerror="this.replaceWith('SJ')"></span>sogandjewel.com</button>
+    <button role="tab" data-tab="arezoo"><span class="ti"><img src="https://www.google.com/s2/favicons?domain=arezooyousefi.com&sz=64" alt="" onerror="this.replaceWith('AY')"></span>arezooyousefi.com</button>
+    <div class="grp">بن‌لی‌فود و دسترسی‌ها</div>
+    <button role="tab" data-tab="benlifood"><span class="ti">BF</span>کارهای بن‌لی‌فود</button>
+    <button role="tab" data-tab="vault"><span class="ti">🔒</span>رمزها و گیت‌هاب‌ها</button>
+  </nav>
+  <div class="side-foot">ظاهر: <button class="theme-btn" id="themeBtn" type="button">خودکار</button></div>
+</aside>
+
+<main>
+
+<!-- ================= HOME ================= -->
+<section class="tab" id="tab-home" role="tabpanel">
+  <div class="head">
+    <div class="big">AG</div>
+    <div>
+      <h1>سلام؛ این‌جا همه‌چیز برای ادامهٔ کار است</h1>
+      <p>این داشبورد کارهایی را که من (آریا قاسمی) برای <b>benlifood.ir</b> و <b>deh.om</b> انجام داده‌ام، برای نفر بعدی توضیح می‌دهد: پروژه‌ها، فایل‌ها، آموزش کار با هر کدام و دسترسی‌ها.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>از کجا شروع کنم؟</h2>
+    <ol class="steps">
+      <li>هر تب یک پروژه است. اول تب همان پروژه‌ای را بخوانید که می‌خواهید رویش کار کنید.</li>
+      <li>فایل‌های نصبی و بکاپ‌ها در هر تب دکمهٔ «دانلود» دارند. همه از مخزن گیت‌هاب <code>ariaghasemihistory/ariaghasemi-history</code> دانلود می‌شوند.</li>
+      <li>مخزن فایل‌ها خصوصی است؛ دکمه‌های دانلود فقط وقتی کار می‌کنند که در همان مرورگر با حساب گیت‌هاب <code>ariaghasemihistory</code> (یا حسابی که دسترسی دارد) وارد شده باشید.</li>
+      <li>رمزها در تب «رمزها و گیت‌هاب‌ها» رمزنگاری شده‌اند. رمز باز کردن را از من یا مدیر شرکت بگیرید.</li>
+      <li>قبل از هر کار با هوش مصنوعی روی کد یک افزونه، فایل‌های نقشهٔ پروژه (<code>PROJECT_MAP.md</code>) و درس‌ها (<code>LESSONS.md</code>) آن را به هوش مصنوعی بدهید.</li>
+    </ol>
+  </div>
+
+  <div class="tiles" style="margin-bottom:16px">
+    <button class="tile" data-go="seolity"><span class="tt"><span class="ti">SE</span>SEOlity</span><p>سئو با هوش مصنوعی روی benlifood.ir · نسخه 1.20.1</p></button>
+    <button class="tile" data-go="aiwriter"><span class="tt"><span class="ti">AI</span>ARIAGH AI Writer</span><p>تولید خودکار مقاله، تصویر شاخص و برنامهٔ محتوا با هوش مصنوعی · 1.9.1</p></button>
+    <button class="tile" data-go="becharkhoon"><span class="tt"><span class="ti">BC</span>بچرخون</span><p>گردونهٔ شانس برای مناسبت‌ها، متصل به سامانهٔ پیامکی · 1.8.0</p></button>
+    <button class="tile" data-go="visitor"><span class="tt"><span class="ti">VI</span>Visitor</span><p>افزونهٔ Visitor با نقشهٔ پروژه و بکاپ کامل</p></button>
+    <button class="tile" data-go="woodigi"><span class="tt"><span class="ti">WD</span>وودیجی</span><p>اتصال فروشگاه به پنل فروشندگان دیجی‌کالا، همگام‌سازی قیمت و موجودی با SKU</p></button>
+    <button class="tile" data-go="nazargive"><span class="tt"><span class="ti">NG</span>مدیریت مشتریان</span><p>پروندهٔ مشتریان، RFM و ریزش، نظرسنجی پیامکی و گردش‌کار · 2.0.1</p></button>
+    <button class="tile" data-go="dehom"><span class="tt"><span class="ti"><img src="https://www.google.com/s2/favicons?domain=deh.om&sz=64" alt="" onerror="this.replaceWith('DO')"></span>deh.om</span><p>سایت deh.om · قدم بعدی: افزودن بخش مقالات</p></button>
+    <button class="tile" data-go="sogand"><span class="tt"><span class="ti"><img src="https://www.google.com/s2/favicons?domain=sogandjewel.com&sz=64" alt="" onerror="this.replaceWith('SJ')"></span>sogandjewel.com</span><p>سایت سوگند جواهر · سورس کامل در دو بخش</p></button>
+    <button class="tile" data-go="arezoo"><span class="tt"><span class="ti"><img src="https://www.google.com/s2/favicons?domain=arezooyousefi.com&sz=64" alt="" onerror="this.replaceWith('AY')"></span>arezooyousefi.com</span><p>نمونه‌کار طراحی جواهر آرزو یوسفی · قالب و افزونه 1.5.1</p></button>
+    <button class="tile" data-go="benlifood"><span class="tt"><span class="ti">BF</span>کارهای بن‌لی‌فود</span><p>کارهای انجام‌شده روی سایت و کارهای باز</p></button>
+    <button class="tile" data-go="vault"><span class="tt"><span class="ti">🔒</span>رمزها و گیت‌هاب‌ها</span><p>حساب‌ها، رمزها و مخزن‌ها (رمزنگاری‌شده)</p></button>
+  </div>
+
+</section>
+
+<!-- ================= SEOLITY ================= -->
+<section class="tab" id="tab-seolity" role="tabpanel">
+  <div class="head">
+    <div class="big">SE</div>
+    <div>
+      <h1>افزونه SEOlity</h1>
+      <p>افزونهٔ وردپرس برای سئو با هوش مصنوعی؛ فارسی و راست‌به‌چپ، نصب‌شده روی benlifood.ir.</p>
+      <div class="badges"><span class="badge acc">نسخه 1.20.1</span><span class="badge">دیتابیس 1.8.0</span><span class="badge">رنک‌مث · ووکامرس · المنتور · گوتنبرگ · کلاسیک</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>SEOlity چیست؟</h2>
+    <p><b>هدف:</b> رسیدن به رتبهٔ ۱ گوگل برای هر جست‌وجوی مهم، فقط با دادهٔ واقعی: سرچ کنسول، دیتابیس سایت و بررسی زندهٔ صفحه‌ها.</p>
+    <div class="note"><b>قانون طلایی:</b> هیچ تغییری بدون تأیید انجام نمی‌شود. مسیر همیشه این است: پیش‌نمایش ← تأیید ← اعمال ← بررسی روی سایت زنده ← قابل برگشت.</div>
+    <p>با رنک‌مث، ووکامرس، المنتور، گوتنبرگ و ویرایشگر کلاسیک هماهنگ است و ریدایرکت‌ها را داخل خود رنک‌مث می‌سازد.</p>
+  </div>
+
+  <div class="card">
+    <h2>فایل‌های دانلودی</h2>
+    <div class="note warn">مخزن <code>benlifoodplugindata/seolity-hub</code> خصوصی است. این لینک‌ها فقط برای کسی باز می‌شوند که با حساب گیت‌هاب دسترسی‌دار وارد شده باشد. برای دسترسی نفر بعد: <span class="path">Settings ← Collaborators ← Add people</span>.</div>
+    <div class="dl-list">
+      <div class="dl"><div class="ft">zip</div><div class="meta"><b>seolity-1.20.1.zip</b><span>نصب یا به‌روزرسانی افزونه در وردپرس</span></div><a class="btn" href="https://github.com/benlifoodplugindata/seolity-hub/raw/main/downloads/seolity-1.20.1.zip">دانلود</a></div>
+      <div class="dl"><div class="ft">zip</div><div class="meta"><b>SEOlity-backup-1.20.1.zip</b><span>بکاپ کامل: کد، مستندات و git bundle هر دو شاخه با کل تاریخچه</span></div><a class="btn" href="https://github.com/benlifoodplugindata/seolity-hub/raw/main/downloads/SEOlity-backup-1.20.1.zip">دانلود</a></div>
+      <div class="dl"><div class="ft">png</div><div class="meta"><b>raahnama-bookmark.png</b><span>راهنمای تصویری بوکمارک «ارسال نتایج گوگل»</span></div><a class="btn" href="https://github.com/benlifoodplugindata/seolity-hub/raw/main/downloads/raahnama-bookmark.png">دانلود</a></div>
+      <div class="dl"><div class="ft">csv</div><div class="meta"><b>benlifood-articles-2026-11-09.csv</b><span>جدول همهٔ مقاله‌های سایت (برای بررسی تکراری‌ها)</span></div><a class="btn" href="https://github.com/benlifoodplugindata/seolity-hub/raw/main/downloads/benlifood-articles-2026-11-09.csv">دانلود</a></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>کد و مستندات کجاست؟</h2>
+    <p><b>مخزن اصلی (خصوصی):</b> <a href="https://github.com/benlifoodplugindata/seolity-hub">benlifoodplugindata/seolity-hub</a> — شاخهٔ پیش‌فرض <code>main</code> نسخهٔ کامل است (کد، مستندات، بکاپ، فایل‌های دانلودی). شاخهٔ کار: <code>claude/beautiful-ride-7ilxpf</code>.</p>
+    <p>حساب قدیمی <code>benlifoodaiwriter</code> دیگر استفاده نمی‌شود.</p>
+    <h3>مستندات (به همین ترتیب بخوانید)</h3>
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th>فایل</th><th>محتوا</th></tr></thead>
+      <tbody>
+        <tr><td><a class="mono" href="https://github.com/benlifoodplugindata/seolity-hub/blob/main/backup/00-START-HERE.md">backup/00-START-HERE.md</a></td><td>از اینجا شروع کنید</td></tr>
+        <tr><td><a class="mono" href="https://github.com/benlifoodplugindata/seolity-hub/blob/main/PROJECT_MAP.md">PROJECT_MAP.md</a></td><td>نقشهٔ پروژه و وضعیت فعلی</td></tr>
+        <tr><td><a class="mono" href="https://github.com/benlifoodplugindata/seolity-hub/blob/main/backup/HANDOVER-SEOLITY-FA.md">backup/HANDOVER-SEOLITY-FA.md</a></td><td>متن تحویل (همین محتوا)</td></tr>
+        <tr><td><a class="mono" href="https://github.com/benlifoodplugindata/seolity-hub/blob/main/backup/SEOLITY-MASTER-PROMPT.md">backup/SEOLITY-MASTER-PROMPT.md</a></td><td>پرامپت کامل انگلیسی برای هوش مصنوعی بعدی</td></tr>
+        <tr><td><a class="mono" href="https://github.com/benlifoodplugindata/seolity-hub/blob/main/backup/03-LESSONS.md">backup/03-LESSONS.md</a></td><td>اشتباه‌هایی که نباید تکرار شوند</td></tr>
+        <tr><td><a class="mono" href="https://github.com/benlifoodplugindata/seolity-hub/blob/main/backup/02-CODE-MAP.md">backup/02-CODE-MAP.md</a></td><td>نقشهٔ فایل‌های کد</td></tr>
+        <tr><td><a class="mono" href="https://github.com/benlifoodplugindata/seolity-hub/blob/main/seolity/docs/ARCHITECTURE.md">seolity/docs/ARCHITECTURE.md</a></td><td>معماری افزونه</td></tr>
+        <tr><td><a class="mono" href="https://github.com/benlifoodplugindata/seolity-hub/blob/main/seolity/readme.txt">seolity/readme.txt</a></td><td>تاریخچهٔ نسخه‌ها (changelog)</td></tr>
+        <tr><td><a class="mono" href="https://github.com/benlifoodplugindata/seolity-hub/tree/main/seolity">seolity/</a></td><td>کد کامل افزونه</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>مخزن‌های کاری افزونه (حساب benlifoodplugindata)</h3>
+    <div class="note warn">افزونه خودش از این مخزن‌ها استفاده می‌کند؛ <b>دستی تغییرشان ندهید.</b></div>
+    <ul>
+      <li><code>seolity-runner</code>: اجراکنندهٔ هوش مصنوعی اشتراکی</li>
+      <li><code>seolity-runner-data</code>: دانش اختصاصی سایت</li>
+      <li><code>seolity-knowledge</code>: دانش مشترک پیش‌فرض</li>
+      <li><code>seolity-data</code>: آرشیو</li>
+      <li><code>seolity-ai</code>: مخزن دانش قدیمی</li>
+    </ul>
+
+    <h3>گرفتن کد (برنامه‌نویس یا هوش مصنوعی بعدی)</h3>
+    <div class="cmd"><code>git clone https://github.com/benlifoodplugindata/seolity-hub.git</code><button class="copy">کپی</button></div>
+    <p>یا بدون اینترنت از روی بکاپ: فایل <code>SEOlity-backup-1.20.1.zip</code> را باز کنید، بعد:</p>
+    <div class="cmd"><code>git clone seolity-repo.bundle SEOlity &amp;&amp; cd SEOlity &amp;&amp; git checkout seolity-complete</code><button class="copy">کپی</button></div>
+    <p><b>شروع گفت‌وگوی جدید با Claude:</b> جلسه را با مخزن <code>benlifoodplugindata/seolity-hub</code> شروع کنید و اول بنویسید:</p>
+    <div class="cmd" style="direction:rtl"><code style="direction:rtl;font-family:Vazirmatn,sans-serif">فایل backup/00-START-HERE.md و PROJECT_MAP.md را بخوان و ادامه بده</code><button class="copy">کپی</button></div>
+  </div>
+
+  <div class="card">
+    <h2>نصب و به‌روزرسانی</h2>
+    <ol class="steps">
+      <li><span class="path">وردپرس ← افزونه‌ها ← افزودن ← بارگذاری افزونه</span> ← فایل <code>seolity-1.20.1.zip</code> ← «جایگزینی نسخهٔ فعلی».</li>
+      <li>جدول‌های دیتابیس خودکار به‌روز می‌شوند (نسخهٔ دیتابیس 1.8.0).</li>
+      <li>منوی «سئولیتی» در پیشخوان وردپرس ظاهر می‌شود. هر صفحه یک آیتم جدا در منوست.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>اتصال‌ها <span class="n">فقط یک بار</span></h2>
+    <h3>الف) هوش مصنوعی اشتراکی (بدون API پولی)</h3>
+    <ol class="steps">
+      <li>روی کامپیوتر خودتان این دستور را اجرا کنید (برای ChatGPT دستور <code>codex login</code>):
+        <div class="cmd"><code>claude setup-token</code><button class="copy">کپی</button></div></li>
+      <li>توکنی را که با <code>sk-ant-oat01-</code> شروع می‌شود کپی کنید.</li>
+      <li>در افزونه بروید به «هوش مصنوعی اشتراکی» ← توکن را ذخیره کنید ← «استقرار». یک اجراکننده (runner) در GitHub Actions ساخته می‌شود.</li>
+      <li>«آزمایش اتصال» را بزنید. سایت الان از اشتراک ChatGPT (codex) هم استفاده می‌کند.</li>
+    </ol>
+    <h3>ب) سرچ کنسول گوگل</h3>
+    <p>«سرچ کنسول» ← اتصال با حساب گوگل ← سایت benlifood.ir را انتخاب کنید. همگام‌سازی روزانه است.</p>
+    <h3>ج) نتایج گوگل برای دیدن رقبا (رایگان)</h3>
+    <p>با بوکمارک «SEOlity: ارسال نتایج گوگل (v2)» — آموزشش پایین‌تر در بخش «بوکمارک» آمده.</p>
+    <h3>د) جمع‌آوری دانش</h3>
+    <p>«GitHub و داده» ← «جمع‌آوری دانش». اول توکن اشتراک را استفاده می‌کند و بعد API.</p>
+  </div>
+
+  <div class="card">
+    <h2>اگر پیام «OAuth token revoked» آمد</h2>
+    <p><b>علت:</b> «خروج از همهٔ دستگاه‌ها» در Claude همهٔ توکن‌ها را باطل می‌کند.</p>
+    <ol class="steps">
+      <li>بعد از خروج، دوباره <code>claude setup-token</code> را بزنید.</li>
+      <li>توکن جدید را در افزونه ذخیره کنید. افزونه آن را در مخزن اجراکننده و مخزن دانش جایگزین می‌کند و اجرای قدیمی را متوقف می‌کند.</li>
+      <li>اگر افزونهٔ AI Writer هم در همان مخزن هست، توکن را آنجا هم عوض کنید.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>آموزش بخش‌ها</h2>
+
+    <h3>الف) مسیر راه «امروز چه کار کنم؟»</h3>
+    <p>یک نقشهٔ گنج واحد است: شروع ← ایستگاه هر بخش ← هدف رتبهٔ ۱. ایستگاه فعلی تپش دارد. روی هر ایستگاه بزنید تا کارهایش باز شود ← «آماده‌اش کن» ← در پنجرهٔ شناور «بررسی و اعمال».</p>
+
+    <h3>ب) مسیر رتبهٔ ۱ (هر بار یک جست‌وجو)</h3>
+    <ol class="steps">
+      <li>فهرست همهٔ جست‌وجوها را می‌بینید: جایگاه واقعی، شانس صادقانه (همین حالا ۱ / خیلی نزدیک / واقع‌بینانه / سخت / فعلاً دور) و سود تخمینی.</li>
+      <li>روی یک جست‌وجو «روی این تمرکز کن» را بزنید.</li>
+      <li>«ساخت برنامه با هوش مصنوعی» را بزنید. هوش مصنوعی صفحهٔ شما را با رتبهٔ اول مقایسه می‌کند و تا ۶ قدم می‌دهد.</li>
+      <li>کنار هر قدم «آماده‌اش کن» را بزنید، بعد یکی از این سه: «بررسی و اعمال» (در همان صفحه)، «دوباره با دستور من» یا «رد».</li>
+      <li>پیشرفت فقط با دادهٔ سرچ کنسول نشان داده می‌شود. وقتی رسیدید، «تمام شد؛ جست‌وجوی بعدی».</li>
+    </ol>
+
+    <h3>ج) قوانین سایت (مهم)</h3>
+    <p>تصمیم‌های ماندگار شما، مثلاً «خرید کیمچی فقط مال صفحهٔ دستهٔ کیمچی است». در همهٔ بخش‌های هوش مصنوعی و در خود کد رعایت می‌شود: هیچ صفحهٔ دیگری نمی‌تواند آن کلمهٔ کلیدی را بگیرد.</p>
+    <ul>
+      <li>ساختن قانون: در صفحهٔ «قوانین سایت» گزینهٔ «افزودن قانون»، یا در چت بگویید «از این به بعد…».</li>
+      <li>بخش «جست‌وجوهایی که صفحه‌های خودتان با هم رقابت می‌کنند» را ببینید و با یک کلیک صفحهٔ برنده را انتخاب کنید.</li>
+    </ul>
+
+    <h3>د) دکمهٔ «بهینه‌سازی AI» داخل ویرایشگر صفحه، دسته و محصول</h3>
+    <ol class="steps">
+      <li>دکمه را بزنید. اگر لازم است دستور خودتان را بنویسید (دستور پیش‌فرض در «تنظیمات ← هوش مصنوعی» است) ← «بهینه‌سازی کل صفحه».</li>
+      <li>هوش مصنوعی آماده می‌کند: متن کامل صفحه، عنوان سئو، توضیحات متا، کلمهٔ کلیدی رنک‌مث و H1 اختیاری.</li>
+      <li>«اعمال در صفحه» را بزنید و بعد «به‌روزرسانی» را در وردپرس.</li>
+    </ol>
+
+    <h3>ه) پایشگر ۴۰۴</h3>
+    <ul>
+      <li>آدرس‌های بی‌ارزش (اسکنرهایی مثل phpinfo) خودکار به بخش «پنهان: غیرمهم» می‌روند.</li>
+      <li>بالای صفحه «تصمیم‌های منتظر تأیید شما» هست. هر بررسی هوش مصنوعی آنجا می‌آید؛ بازش کنید، تیک موارد مخالف را بردارید و تأیید کنید.</li>
+      <li>آدرس‌ها را انتخاب کنید ← «دربارهٔ این‌ها از هوش مصنوعی بپرس» (به چت می‌رود) یا «هوش مصنوعی برای این‌ها تصمیم بگیرد».</li>
+      <li>«پیشنهاد مقصد» را بزنید تا مقصدهای ریدایرکت دوباره محاسبه شوند (آدرس‌های فارسی و ‎/blog/‎ قدیمی را می‌شناسد).</li>
+    </ul>
+
+    <h3>و) ریدایرکت‌ها و زنجیره‌ها</h3>
+    <p>زنجیره‌ها و حلقه‌ها به‌صورت گرافیکی نشان داده می‌شوند (شامل ریدایرکت‌های رنک‌مث). دو حالت «الان» و «بعد از اصلاح» دارد. برای اصلاح، «هوش مصنوعی بهترین صفحهٔ مقصد را انتخاب کند» یا «هر قدم مستقیم به صفحهٔ مقصد» را بزنید و تأیید کنید.</p>
+
+    <h3>ز) چت هوش مصنوعی</h3>
+    <p>به همهٔ داده‌های سایت دسترسی دارد و می‌تواند بسازد: کار در نقشهٔ راه، تغییر آماده‌شده، پیگیری، فهرست ریدایرکت (برای تأیید در صفحهٔ ۴۰۴) و قانون سایت.</p>
+
+    <h3 id="seo-bookmark">ح) بوکمارک «ارسال نتایج گوگل» (رایگان)</h3>
+    <ol class="steps">
+      <li>در «مسیر رتبهٔ ۱» داخل «بررسی در گوگل»، دکمهٔ آبی (v2) را به نوار بوکمارک مرورگر بکشید. نوار بوکمارک با <code>Ctrl+Shift+B</code> باز می‌شود.</li>
+      <li>روی «باز کردن در گوگل» راست‌کلیک ← «پنجرهٔ ناشناس».</li>
+      <li>در صفحهٔ نتایج، روی بوکمارک بزنید ← «ذخیره در پایگاه دادهٔ نتایج گوگل».</li>
+      <li>حالا هوش مصنوعی رتبهٔ اول را می‌بیند ← «برنامهٔ دوباره».</li>
+    </ol>
+    <p>اگر پیام کپچا آمد، کپچا را حل کنید و دوباره بزنید. راهنمای تصویری: <code>raahnama-bookmark.png</code> در فایل‌های دانلودی.</p>
+
+    <h3>ط) بقیهٔ بخش‌ها</h3>
+    <ul>
+      <li><b>پوشش ایندکس:</b> فایل‌های خروجی «صفحات» سرچ کنسول و پیام‌هایش را بارگذاری کنید؛ توضیح هر خطا و راه‌حلش را می‌دهد.</li>
+      <li><b>آزمایش‌ها ← ذهن سئوی سایت:</b> هر چیزی که هوش مصنوعی از سایت یاد گرفته.</li>
+      <li><b>اثر تغییرات:</b> هر تغییر بعد از ۷، ۱۴ و ۲۸ روز در مقایسه با روند کل سایت سنجیده می‌شود.</li>
+      <li><b>مقالات تکراری:</b> ادغام یا تفکیک.</li>
+    </ul>
+
+    <h3>ی) تنظیمات مهم (تنظیمات ← هوش مصنوعی)</h3>
+    <ul>
+      <li>لحن: پیش‌فرض «معلم»، یعنی ساده و با توضیح.</li>
+      <li>بازار سئو: ایران.</li>
+      <li>دستور پیش‌فرض بهینه‌سازی.</li>
+      <li>بودجهٔ ماهانه.</li>
+      <li>حالت تأیید: دستی (پیشنهادی).</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>رمزها و کلیدهای SEOlity <span class="n">فقط نام و محل</span></h2>
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th>مورد</th><th>کجا ذخیره است</th></tr></thead>
+      <tbody>
+        <tr><td>توکن اشتراک Claude (<code>sk-ant-oat01-…</code>)</td><td>افزونه (رمزنگاری‌شده) + Secret گیت‌هاب <code>CLAUDE_CODE_OAUTH_TOKEN</code></td></tr>
+        <tr><td>ورود ChatGPT (فایل <code>auth.json</code>)</td><td>افزونه + Secret <code>CODEX_AUTH_JSON</code></td></tr>
+        <tr><td>کلید API انتروپیک</td><td>Secret <code>ANTHROPIC_API_KEY</code> — اعتبار نداشت و حذفش اختیاری است</td></tr>
+        <tr><td>توکن گیت‌هاب (دسترسی repo و workflow)</td><td>تنظیمات افزونه ← GitHub</td></tr>
+        <tr><td>اتصال سرچ کنسول</td><td>OAuth داخل افزونه</td></tr>
+        <tr><td>کلید منبع نتایج گوگل</td><td>ندارد؛ از بوکمارک رایگان استفاده می‌شود</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="card">
+    <h2>نکته‌های حیاتی برای نفر بعد</h2>
+    <div class="note danger">هیچ ریدایرکت یا ۴۱۰ را بدون بررسی تأیید نکنید. افزونه خودش هر مورد را چک می‌کند؛ مواردی را که تیک خورده‌اند نگاه کنید.</div>
+    <ul>
+      <li>بعد از هر «اعمال در صفحه»، حتماً در وردپرس «به‌روزرسانی» را بزنید.</li>
+      <li>پنهان‌شدن یک آدرس ۴۰۴ هیچ چیزی را در سایت تغییر نمی‌دهد؛ فقط گزارش را مرتب می‌کند.</li>
+      <li>قبل از هر کار جدید با هوش مصنوعی روی کد افزونه، <code>PROJECT_MAP.md</code> و <code>backup/03-LESSONS.md</code> را به آن بدهید.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= VISITOR ================= -->
+<section class="tab" id="tab-visitor" role="tabpanel">
+  <div class="head">
+    <div class="big">VI</div>
+    <div>
+      <h1>افزونه Visitor</h1>
+      <p>افزونهٔ وردپرس Visitor (ARIAGH). مستند کامل قابلیت‌ها و ساختار کد در فایل نقشهٔ پروژه است.</p>
+      <div class="badges"><span class="badge">وردپرس</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>فایل‌ها</h2>
+    <div class="dl-list">
+      <div class="dl"><div class="ft">md</div><div class="meta"><b>PROJECT_MAP_visitor.md</b><span>نقشهٔ پروژه: قابلیت‌ها، ساختار فایل‌ها و وضعیت فعلی — اول این را بخوانید</span></div><a class="btn ghost" href="https://github.com/ariaghasemihistory/ariaghasemi-history/blob/main/PROJECT_MAP_visitor.md" target="_blank" rel="noopener">مشاهده</a><a class="btn" href="https://github.com/ariaghasemihistory/ariaghasemi-history/raw/main/PROJECT_MAP_visitor.md">دانلود</a></div>
+      <div class="dl"><div class="ft">zip</div><div class="meta"><b>ariagh-visitor-github-backup.zip</b><span>بکاپ کامل مخزن افزونه همراه مستندات</span></div><a class="btn" href="https://github.com/ariaghasemihistory/ariaghasemi-history/raw/main/ariagh-visitor-github-backup.zip">دانلود</a></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>شروع کار</h2>
+    <ol class="steps">
+      <li>فایل <code>PROJECT_MAP_visitor.md</code> را باز کنید تا قابلیت‌ها و ساختار افزونه را ببینید.</li>
+      <li>بکاپ را دانلود و باز کنید؛ فایل zip نصبی افزونه و مستندات داخل آن است.</li>
+      <li>نصب: <span class="path">وردپرس ← افزونه‌ها ← افزودن ← بارگذاری افزونه</span> ← انتخاب zip ← «جایگزینی نسخهٔ فعلی» (اگر قبلاً نصب است).</li>
+      <li>برای ادامهٔ توسعه با هوش مصنوعی، اول <code>PROJECT_MAP_visitor.md</code> را به آن بدهید.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= BECHARKHOON ================= -->
+<section class="tab" id="tab-becharkhoon" role="tabpanel">
+  <div class="head">
+    <div class="big">BC</div>
+    <div>
+      <h1>افزونه بچرخون (ARIAGH Becharkhoon)</h1>
+      <p>افزونهٔ گردونهٔ شانس برای وردپرس. کار با آن ساده است؛ هر کس یک بار با آن کار کند کاملاً متوجه می‌شود.</p>
+      <div class="badges"><span class="badge acc">نسخه 1.8.0</span><span class="badge">گردونهٔ شانس</span><span class="badge">پیامک</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>فایل‌های دانلودی</h2>
+    <div class="dl-list">
+      <div class="dl"><div class="ft">zip</div><div class="meta"><b>ARIAGH-BECHARKHOON-1.8.0.zip</b><span>فایل نصبی افزونه</span></div><a class="btn" href="https://github.com/ariaghasemihistory/ariaghasemi-history/raw/main/ARIAGH-BECHARKHOON-1.8.0.zip">دانلود</a></div>
+      <div class="dl"><div class="ft">zip</div><div class="meta"><b>ariagh-becharkhoon-github-backup-1.8.0.zip</b><span>بکاپ کامل مخزن، کد منبع و مستندات</span></div><a class="btn" href="https://github.com/ariaghasemihistory/ariaghasemi-history/raw/main/ariagh-becharkhoon-github-backup-1.8.0.zip">دانلود</a></div>
+    </div>
+  </div>
+
+  <div class="grid2" style="margin-bottom:16px">
+    <div class="card">
+      <h2>چه کار می‌کند؟</h2>
+      <ul>
+        <li>ساخت چند گردونهٔ شانس، هر کدام برای یک مناسبت (مثلاً جشنواره، یلدا، نوروز).</li>
+        <li>تغییر ظاهر هر گردونه به‌صورت جداگانه.</li>
+        <li>اتصال به سامانهٔ پیامکی (پنل فراز اس‌ام‌اس؛ اطلاعات ورود در تب رمزها).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>نصب</h2>
+      <ol class="steps">
+        <li><span class="path">وردپرس ← افزونه‌ها ← افزودن ← بارگذاری افزونه</span> ← <code>ARIAGH-BECHARKHOON-1.8.0.zip</code> ← فعال‌سازی.</li>
+        <li>یک گردونهٔ جدید بسازید، ظاهرش را تنظیم کنید و سامانهٔ پیامک را وصل کنید.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="note">برای جزئیات کد و توسعهٔ بیشتر، بکاپ مخزن را باز کنید؛ مستندات پروژه داخل آن است.</div>
+</section>
+
+<!-- ================= AIWRITER ================= -->
+<section class="tab" id="tab-aiwriter" role="tabpanel">
+  <div class="head">
+    <div class="big">AI</div>
+    <div>
+      <h1>افزونه ARIAGH AI Writer</h1>
+      <p>افزونهٔ وردپرس که خودکار مقالهٔ سئو، تصویر شاخص، تحلیل سایت و برنامهٔ محتوا را با هوش مصنوعی می‌سازد و همه را <b>پیش‌نویس</b> ذخیره می‌کند تا بعد از تأیید منتشر شوند. روی benlifood.ir استفاده می‌شود.</p>
+      <div class="badges"><span class="badge acc">نسخه 1.9.1</span><span class="badge">Cloudflare Worker</span><span class="badge">GitHub Actions</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>فایل‌های دانلودی</h2>
+    <div class="dl-list">
+      <div class="dl"><div class="ft">zip</div><div class="meta"><b>ARIAGH-AIWRITER-1.9.1.zip</b><span>فایل نصبی افزونه</span></div><a class="btn" href="https://github.com/ariaghasemihistory/ariaghasemi-history/raw/main/ARIAGH-AIWRITER-1.9.1.zip">دانلود</a></div>
+      <div class="dl"><div class="ft">zip</div><div class="meta"><b>ariagh-aiwriter-github-backup.zip</b><span>کل پروژه همراه مستندات</span></div><a class="btn" href="https://github.com/ariaghasemihistory/ariaghasemi-history/raw/main/ariagh-aiwriter-github-backup.zip">دانلود</a></div>
+    </div>
+    <p><b>مخزن گیت‌هاب اجراکننده:</b> <a href="https://github.com/benlifoodplugindata/aria-ai-runner">benlifoodplugindata/aria-ai-runner</a></p>
+    <p><b>مستندات برای برنامه‌نویس بعدی (داخل مخزن):</b> <code>CLAUDE.md</code>، <code>docs/PROJECT_MAP.md</code> (نقشهٔ پروژه)، <code>docs/ARCHITECTURE.md</code> (نمودارها)، <code>docs/CODE_GUIDE.md</code> (هر قابلیت در کدام فایل است) و <code>docs/LESSONS.md</code> (اشتباه‌هایی که نباید تکرار شود).</p>
+  </div>
+
+  <div class="card">
+    <h2>اجزای سیستم</h2>
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th>جزء</th><th>کار</th></tr></thead>
+      <tbody>
+        <tr><td>افزونهٔ وردپرس</td><td>پیشخوان، صف موضوعات، ساخت پیش‌نویس</td></tr>
+        <tr><td>ورکر کلادفلر (اکانت کلادفلر سایت)</td><td>کلیدهای API هوش مصنوعی فقط همین‌جا ذخیره می‌شوند. مقاله‌ها و تصاویر با کلید API این‌جا ساخته می‌شوند.</td></tr>
+        <tr><td>GitHub Actions (مخزن خصوصی جدا که خود افزونه می‌سازد)</td><td>مقاله با اکانت اشتراکی ChatGPT Plus یا Claude Pro نوشته می‌شود، بدون نیاز به کلید API.</td></tr>
+        <tr><td>موتور روی همین سرور (اختیاری)</td><td>همان اکانت‌های اشتراکی مستقیم روی هاست اجرا می‌شوند. فقط روی VPS یا هاست خارج از ایران کار می‌کند.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="card">
+    <h2>قابلیت‌های اصلی</h2>
+    <ul>
+      <li>دو تب اصلی: «هوش مصنوعی تولید محتوا» و «هوش مصنوعی تولید تصویر». ترتیب موتورها را با کشیدن تعیین می‌کنید؛ اگر اولی خطا بدهد، دومی کار را انجام می‌دهد.</li>
+      <li>نوشتن مقاله با قوانین سایت، دانش سئو، لینک خودکار محصولات ووکامرس، لینک داخلی، FAQ و جلوگیری از مقالهٔ تکراری.</li>
+      <li>تصویر شاخص و تصاویر داخل متن با عکس واقعی محصولات و نمونه تصاویر مقاله‌های قبلی به‌عنوان مرجع. موتورها: Workers AI (رایگان)، OpenAI، Gemini، Higgsfield، ChatGPT. اگر همه ناموفق شوند، Workers AI جایگزین آخر است.</li>
+      <li>اصلاح مقاله با دستور متنی و دکمهٔ «فقط تصویر جدید».</li>
+      <li>تحلیل هوشمند سایت: کل سایت و رقبا بررسی می‌شوند و برنامهٔ محتوا با موضوعات اولویت‌بندی‌شده ساخته می‌شود. از 1.9.0 دیگر روی «در حال انجام» گیر نمی‌کند و دکمهٔ «لغو» دارد.</li>
+      <li>دانش سئو: یک‌بار از منابع معتبر یک دستورالعمل سئو ساخته می‌شود و در همهٔ مقاله‌ها استفاده می‌شود.</li>
+      <li>سرچ کنسول: کلمات نزدیک صفحهٔ اول، کلمات با CTR پایین و پرکلیک‌ترین جست‌وجوها با یک کلیک به صف موضوعات اضافه می‌شوند.</li>
+      <li>ادغام مقالات تکراری: هوش مصنوعی دو مقاله را یکی می‌کند، ریدایرکت ۳۰۱ خودکار ساخته می‌شود، مقالهٔ دوم پیش‌نویس می‌شود و لینک‌های داخلی اصلاح می‌شوند. همیشه قابل بازگردانی است.</li>
+      <li>فعالیت زنده، خط زمانی، گزارش‌ها، زمان‌بندی و اعلان‌ها.</li>
+      <li>دسترسی: «مدیر فروشگاه» ووکامرس هم افزونه را می‌بیند؛ کارهای حساس فقط برای مدیر کل است.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>آموزش گام‌به‌گام</h2>
+    <h3>۱. نصب و راه‌اندازی اولیه</h3>
+    <ol class="steps">
+      <li><span class="path">پیشخوان وردپرس ← افزونه‌ها ← افزودن ← بارگذاری</span> فایل <code>ARIAGH-AIWRITER-x.y.z.zip</code> ← فعال‌سازی.</li>
+      <li>تب «کلادفلر»: توکن API کلادفلر را وارد کنید و «استقرار» را بزنید. بعد از هر به‌روزرسانی افزونه، «استقرار مجدد» را بزنید.</li>
+      <li>تب «کلیدهای API و مدل‌ها»: کلید هوش مصنوعی را وارد کنید. Workers AI رایگان است و کلید نمی‌خواهد.</li>
+      <li>تب‌های «پرامپت»، «ساختار محتوا» و «سئو و انتشار»: لحن، طول مقاله و قوانین سایت را تنظیم کنید.</li>
+    </ol>
+
+    <h3>۲. نوشتن مقاله</h3>
+    <ol class="steps">
+      <li>تب «موضوعات»: موضوع اضافه کنید، یا از «تحلیل هوشمند» موضوع بگیرید.</li>
+      <li>«اجرای الان» را بزنید یا تب «زمان‌بندی» را تنظیم کنید.</li>
+      <li>تب «صف بازبینی»: مقاله را بخوانید، اصلاح کنید و منتشر کنید.</li>
+    </ol>
+
+    <h3>۳. استفاده از اکانت اشتراکی ChatGPT یا Claude (روش GitHub)</h3>
+    <ol class="steps">
+      <li>تب «اکانت اشتراکی» ← اتصال GitHub با توکنی که دسترسی repo و workflow دارد.</li>
+      <li><b>ChatGPT:</b> دکمهٔ «ورود با اکانت ChatGPT و دریافت کد» را بزنید، لینک را باز کنید و کد را وارد کنید. پیش‌نیاز: در <span class="path">chatgpt.com ← Settings ← Security</span> گزینهٔ «Allow device code login» روشن باشد.</li>
+      <li><b>Claude:</b> روی کامپیوتر خودتان <code>claude setup-token</code> را اجرا کنید و توکن <code>sk-ant-oat01-…</code> را در افزونه بگذارید.</li>
+      <li>در تب «هوش مصنوعی تولید محتوا» یا «تولید تصویر» اکانت را روشن کنید و به اولویت دلخواه بکشید.</li>
+    </ol>
+
+    <h3>۴. موتور روی همین سرور</h3>
+    <div class="note warn">فقط روی VPS یا هاست خارجی کار می‌کند؛ <b>روی benlifood کار نمی‌کند.</b></div>
+    <ol class="steps">
+      <li>تب «موتور هوش مصنوعی روی سرور» ← دکمهٔ «نصب» برای Codex یا Claude.</li>
+      <li>دکمهٔ «ورود» — ChatGPT: کد یک‌بارمصرف یا جای‌گذاری فایل <code>auth.json</code>. Claude: توکن setup-token.</li>
+      <li>«روش اجرا» را روی «مستقیم از همین سرور» بگذارید و «تست اتصال» را بزنید.</li>
+      <li>اگر خطای حافظه (<code>memory allocation failed</code>) دیدید: از هاست بخواهید VMEM و PMEM را دست‌کم ۲ گیگ کند، یا روش اجرا را «از طریق GitHub» بگذارید.</li>
+    </ol>
+
+    <h3>۵. سرچ کنسول</h3>
+    <ol class="steps">
+      <li>در Google Cloud یک پروژه بسازید و «Search Console API» را Enable کنید.</li>
+      <li>در Google Auth Platform: <span class="path">Get started ← نوع External</span> ← در بخش Audience، «Publish app» را بزنید. <b>اگر Publish نشود، اتصال هر ۷ روز قطع می‌شود.</b></li>
+      <li><span class="path">Clients ← Create client ← Web application</span> ← آدرس بازگشت را از افزونه کپی کنید و در Redirect URI بگذارید.</li>
+      <li>Client ID و Client secret را در تب «سرچ کنسول و ادغام مقالات» وارد کنید ← «ورود با حساب گوگل».</li>
+      <li>«دریافت داده از سرچ کنسول» ← فرصت‌ها را انتخاب کنید ← «افزودن به صف».</li>
+    </ol>
+
+    <h3>۶. ادغام مقالات تکراری</h3>
+    <p>در همان تب، بخش «مقاله‌های تکراری» ← مقاله‌ای را که باید بماند انتخاب کنید ← «ادغام». برای برگرداندن، از بخش تاریخچه «بازگردانی» را بزنید.</p>
+
+    <h3>۷. تصویر با عکس محصولات</h3>
+    <p>تب «تنظیمات تصاویر»: «انتخاب عکس محصولات» و «انتخاب تصاویر تم» از رسانهٔ وردپرس. متن «پیام ساخت تصویر به ChatGPT» قابل ویرایش است. متغیرها: <code>{title}</code> <code>{keyword}</code> <code>{products}</code> <code>{article}</code>.</p>
+  </div>
+
+  <div class="card">
+    <h2>نکته‌های مهم برای نفر بعد</h2>
+    <div class="note danger">هاست benlifood اتصال‌های خارجی را بعد از حدود ۱۵ ثانیه قطع می‌کند. برای همین کارها روی کلادفلر یا GitHub انجام می‌شوند و نتیجه تکه‌تکه دانلود می‌شود. <b>روش «مستقیم» را روی این هاست نگذارید.</b></div>
+    <ul>
+      <li>بعد از هر به‌روزرسانی افزونه، در تب کلادفلر «استقرار مجدد» را بزنید.</li>
+      <li>خطاها در افزونه به فارسی با «علت» و «راه‌حل» نمایش داده می‌شوند. اول همان را بخوانید.</li>
+      <li>ساخت نسخهٔ جدید از روی سورس (هر دو ZIP را می‌سازد):
+        <div class="cmd"><code>bash tools/build.sh</code><button class="copy">کپی</button></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= WOODIGI ================= -->
+<section class="tab" id="tab-woodigi" role="tabpanel">
+  <div class="head">
+    <div class="big">WD</div>
+    <div>
+      <h1>افزونه وودیجی (Woo-Digi)</h1>
+      <p>فروشگاه ووکامرس را مستقیم از طریق Open API به پنل فروشندگان دیجی‌کالا وصل می‌کند. بعد از اتصال، قیمت و موجودی کالاها خودکار همگام می‌شود، وضعیت هر کالا در دیجی‌کالا دیده می‌شود و همهٔ امکانات پنل فروشنده (سفارش‌ها، ارسال، پروموشن، مالی و…) از داخل وردپرس در دسترس است. رابط کاملاً فارسی است.</p>
+      <div class="badges"><span class="badge acc">نسخه 1.0.0</span><span class="badge">ووکامرس</span><span class="badge">Digikala Open API</span><span class="badge">اتصال با SKU</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>فایل دانلودی</h2>
+    <div class="dl-list">
+      <div class="dl"><div class="ft">zip</div><div class="meta"><b>woo-digi.zip</b><span>فایل نصبی افزونه (کد، راهنمای فارسی و ابزار آفلاین گرفتن توکن داخلش است)</span></div><a class="btn" href="https://github.com/ariaghasemihistory/ariaghasemi-history/raw/main/woo-digi.zip">دانلود</a></div>
+    </div>
+    <p>خود افزونه داخل هر صفحه دکمهٔ راهنما و یک «راهنمای کامل» فارسی دارد. متن کامل راهنما در فایل <code>docs/راهنمای-کاربر.md</code> داخل zip هم هست.</p>
+  </div>
+
+  <div class="card">
+    <h2>مهم‌ترین قانون: ثبت در دیجی‌کالا + کد SKU</h2>
+    <ol class="steps">
+      <li><b>اول محصول را در پنل فروشندگان دیجی‌کالا ثبت کنید.</b></li>
+      <li>در سایت، برای <b>هر محصولی که می‌خواهید وصل شود، حتماً SKU بگذارید</b>: <span class="path">محصولات ← ویرایش ← اطلاعات محصول ← موجودی انبار ← شناسه (SKU)</span>.</li>
+      <li>SKU ووکامرس باید <b>دقیقاً با «کد تأمین‌کننده» همان کالا در دیجی‌کالا یکی باشد.</b> در کالاهای متغیر (رنگ/سایز)، هر تنوع SKU و لینک جداگانه دارد.</li>
+      <li>در افزونه «تطبیق خودکار» را بزنید تا محصولات بر اساس SKU جفت شوند.</li>
+    </ol>
+    <div class="note danger"><b>محصول بدون SKU، یا با SKU متفاوت از کد تأمین‌کننده، خودکار وصل نمی‌شود.</b> اگر چند کالا یک کد داشته باشند، «مبهم» حساب می‌شوند و هرگز خودکار لینک نمی‌شوند.</div>
+  </div>
+
+  <div class="card">
+    <h2>نصب و اتصال به دیجی‌کالا</h2>
+    <ol class="steps">
+      <li><span class="path">وردپرس ← افزونه‌ها ← افزودن ← بارگذاری افزونه</span> ← <code>woo-digi.zip</code> ← فعال‌سازی. منوی «وو دیجی» در پیشخوان ظاهر می‌شود.</li>
+      <li>پیش‌نیاز: حساب فروشندهٔ فعال در دیجی‌کالا و دسترسی به بخش «توکن اختصاصی» پنل فروشندگان.</li>
+      <li>بخش «اتصال و توکن» را باز کنید و یکی از سه روش را انتخاب کنید (روش الف ساده‌ترین است).</li>
+    </ol>
+    <h3>روش الف: خودکار (پیشنهادی)</h3>
+    <ol class="steps">
+      <li>«ساخت جفت کلید» را بزنید و کلید عمومی را کپی کنید.</li>
+      <li>در پنل فروشندگان دیجی‌کالا، بخش «توکن اختصاصی»، کلید عمومی را ثبت کنید.</li>
+      <li>کد تأیید Base64 را که پنل نشان می‌دهد کپی و در افزونه وارد کنید.</li>
+      <li>«رمزگشایی و اتصال» را بزنید؛ افزونه توکن می‌گیرد و اتصال را آزمایش می‌کند. (به OpenSSL روی سرور نیاز دارد.)</li>
+    </ol>
+    <h3>روش ب و ج: روی کامپیوتر خودتان</h3>
+    <p>اگر روش خودکار روی سرور کار نکرد: ابزار آفلاین را از صفحهٔ «گرفتن توکن روی کامپیوتر» دانلود کنید. در روش ب، کلید خصوصی روی کامپیوتر می‌ماند و فقط <code>authorization_code</code> را در افزونه وارد می‌کنید. در روش ج، Access Token و Refresh Token را کامل روی کامپیوتر می‌گیرید و وارد می‌کنید.</p>
+    <div class="note warn"><b>اتصال هر ۶ ماه باید تمدید شود.</b> توکن بازآوری ۶ ماه اعتبار دارد؛ افزونه ۳۰، ۷ و ۱ روز مانده خبر می‌دهد. از «اتصال و توکن» ← «فعال‌سازی دوباره» و کد جدید از پنل.</div>
+    <div class="note">اگر سرور به دیجی‌کالا دسترسی نداشت، متن آمادهٔ صفحهٔ اتصال را برای پشتیبانی هاست بفرستید تا ارتباط خروجی به <code>seller.digikala.com:443</code> را باز کند.</div>
+  </div>
+
+  <div class="card">
+    <h2>سه راه رساندن کالا به دیجی‌کالا</h2>
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th>حالت</th><th>چه کنید</th></tr></thead>
+      <tbody>
+        <tr><td>کالا را قبلاً در پنل دیجی‌کالا ثبت کرده‌اید</td><td>«تطبیق خودکار» (بر اساس SKU) یا در جزئیات کالا «لینک به تنوع موجود من»</td></tr>
+        <tr><td>کالا در دیجی‌کالا هست ولی شما فروشنده‌اش نیستید</td><td>«فروشندهٔ کالای موجود شوم» ← جست‌وجو ← قیمت، موجودی، گارانتی و نحوهٔ ارسال</td></tr>
+        <tr><td>کالا در دیجی‌کالا نیست</td><td>«ثبت کالای جدید در دیجی‌کالا» در ۷ مرحله (دسته، برند، مشخصات، عنوان، ویژگی‌ها، تصاویر، ارسال) ← بعد از تأیید کارشناسان، «فروشندهٔ کالای موجود شوم»</td></tr>
+      </tbody>
+    </table></div>
+    <h3>سطح اطمینان تطبیق خودکار</h3>
+    <ul>
+      <li><b>بالا:</b> SKU دقیقاً یکی است (از پیش انتخاب می‌شود).</li>
+      <li><b>متوسط:</b> بارکد/GTIN یکی است.</li>
+      <li><b>کم:</b> فقط عنوان دقیقاً یکی است.</li>
+      <li><b>مبهم:</b> چند کالا با یک کد؛ هرگز خودکار لینک نمی‌شود.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>قیمت و موجودی</h2>
+    <ul>
+      <li>بعد از لینک، هر تغییر قیمت یا موجودی در ووکامرس (حتی با ثبت سفارش) خودکار در صف می‌رود و ارسال می‌شود.</li>
+      <li><b>دیجی‌کالا قیمت را به ریال می‌گیرد.</b> در تنظیمات واحد قیمت ووکامرس (تومان یا ریال) را درست انتخاب و پیش‌نمایش زنده را بررسی کنید؛ اگر قیمت در دیجی‌کالا ۱۰ برابر شد، واحد اشتباه است.</li>
+      <li>تغییر درصدی یا ثابت قیمت، گرد کردن، و حداقل/حداکثر مجاز برای جلوگیری از ارسال قیمت اشتباه.</li>
+      <li>ذخیرهٔ اطمینان (تعدادی که به دیجی‌کالا اعلام نمی‌شود) و سقف نمایش موجودی.</li>
+      <li>«جلوگیری از فروش بیش از موجودی»: سفارش‌های دیجی‌کالا از موجودی ووکامرس کم می‌شوند. (سفارش دیجی‌کالا در ووکامرس ساخته نمی‌شود تا حسابداری به هم نریزد.)</li>
+      <li>برای هر کالا می‌شود قانون اختصاصی گذاشت یا آن را کاملاً از همگام‌سازی کنار گذاشت.</li>
+    </ul>
+    <div class="note"><b>حالت آزمایشی (Dry-run):</b> همه‌چیز اجرا می‌شود ولی چیزی ارسال نمی‌شود. قبل از اولین ارسال گروهی از آن استفاده کنید.</div>
+  </div>
+
+  <div class="card">
+    <h2>بخش‌های افزونه</h2>
+    <ul>
+      <li><b>داشبورد:</b> مسیر هر کالا (لینک نشده ← در صف ← ارسال شد ← در انتظار بررسی ← تأیید شد ← فعال در دیجی‌کالا)، سلامت همگام‌سازی، روزهای مانده تا انقضای اتصال و آمار فروش.</li>
+      <li><b>محصولات و تطبیق خودکار:</b> همهٔ کالاهای ووکامرس با وضعیتشان در دیجی‌کالا.</li>
+      <li><b>وضعیت ارسال‌ها:</b> آیا کالا واقعاً به دیجی‌کالا رسید؟ دلیل رد و «تلاش دوباره».</li>
+      <li><b>صف ارسال:</b> همهٔ کارهای پس‌زمینه؛ توقف/ادامه، لغو، اولویت و دکمهٔ اضطراری «توقف همهٔ ارسال‌ها». خطاهای موقت خودکار تکرار می‌شوند؛ خطاهای اطلاعاتی کالا را به «نیاز به اصلاح» می‌برند.</li>
+      <li><b>اعلان‌ها:</b> زنگوله بالای صفحه و نوار مدیریت؛ ایمیل فوری یا خلاصهٔ ساعتی/روزانه.</li>
+      <li><b>وب‌هوک:</b> آدرس دریافت را در برنامهٔ Open API دیجی‌کالا ثبت کنید تا تغییرات فوری برسد (بدون آن هم بررسی دوره‌ای وضعیت‌ها را به‌روز نگه می‌دارد).</li>
+      <li><b>پنل فروشنده:</b> سفارش‌ها و تعهدات، ارسال توسط فروشنده، انبار، خدمات ارسال، مرجوعی، پرسش و پاسخ، قیمت‌گذاری، تخفیف هوشمند، پروموشن‌ها، تبلیغات، مالی، پروفایل و تیکت‌ها. هر تغییر یا پرداخت با پنجرهٔ تأیید فارسی (با نمایش مبلغ) تأیید می‌شود.</li>
+      <li><b>راهنمای APIها:</b> کاتالوگ ۳۲۰ عملیات Open API دیجی‌کالا با توضیح فارسی و امکان آزمایش عملیات خواندنی.</li>
+      <li><b>سلامت سیستم و گزارش‌ها:</b> پیش‌نیازها با راه‌حل، سابقهٔ همهٔ درخواست‌ها، خروجی CSV.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>عیب‌یابی و امنیت</h2>
+    <ul>
+      <li>اول صفحهٔ «سلامت سیستم» را باز کنید و موارد قرمز را برطرف کنید.</li>
+      <li>صف جلو نمی‌رود: اتصال، توقف صف و «توقف همهٔ ارسال‌ها» را بررسی کنید؛ برای سایت کم‌بازدید کران واقعی سرور تنظیم کنید.</li>
+      <li>خطای ۴۰۱: توکن ناقص کپی یا لغو شده؛ دوباره متصل شوید. خطای ۴۰۳: دسترسی لازم به برنامه در پنل دیجی‌کالا داده نشده.</li>
+      <li>توکن‌ها و کلید خصوصی با Sodium رمزگذاری می‌شوند. کلید اختصاصی را در <code>wp-config.php</code> تعریف کنید:
+        <div class="cmd"><code>define( 'WDIGI_ENCRYPTION_KEY', 'a-random-64-character-string' );</code><button class="copy">کپی</button></div></li>
+      <li>توکن دیجی‌کالا را با هیچ‌کس، حتی پشتیبانی یا چت هوش مصنوعی، به اشتراک نگذارید. اگر لو رفت، قطع اتصال کنید.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= NAZARGIVE ================= -->
+<section class="tab" id="tab-nazargive" role="tabpanel">
+  <div class="head">
+    <div class="big">CRM</div>
+    <div>
+      <h1>مدیریت پیشرفته مشتریان (ARIAGH.NAZARGIVE)</h1>
+      <p>افزونهٔ وردپرس/ووکامرس کاملاً فارسی برای مدیریت مشتریان: پروندهٔ همهٔ مشتریان و سفارش‌ها، تحلیل RFM و ریزش و رشد، صندوق ارتباطات، گزارش دوره‌ای و گردش‌کار شرطی؛ به‌همراه دعوت خریداران با پیامک به ثبت نظر و جایزهٔ اختیاری.</p>
+      <div class="badges"><span class="badge acc">نسخه 2.0.1</span><span class="badge">ووکامرس (HPOS)</span><span class="badge">پیامک · ۲۶ پنل</span><span class="badge">المنتور اختیاری</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>فایل‌های دانلودی</h2>
+    <div class="dl-list">
+      <div class="dl"><div class="ft">zip</div><div class="meta"><b>ariagh-nazargive-2.0.1.zip</b><span>فایل نصبی افزونه (راهنمای فارسی در پوشهٔ docs/ داخلش)</span></div><a class="btn" href="https://github.com/ariaghasemihistory/ariaghasemi-history/raw/main/ariagh-nazargive-2.0.1.zip">دانلود</a></div>
+      <div class="dl"><div class="ft">zip</div><div class="meta"><b>nazargive-backup-2.0.1.zip</b><span>بکاپ کامل: سورس، آزمون‌ها، ۱۲۰+ اسکرین‌شات، سند نیازمندی، نسخه‌های قبلی و PROJECT_MAP.md</span></div><a class="btn" href="https://github.com/ariaghasemihistory/ariaghasemi-history/raw/main/nazargive-backup-2.0.1.zip">دانلود</a></div>
+    </div>
+    <p><b>برای برنامه‌نویس یا هوش مصنوعی بعدی:</b> بکاپ را باز کنید و اول <code>PROJECT_MAP.md</code> (نقشهٔ کامل پروژه)، بعد <code>SYMBOLS.md</code> (همهٔ کلاس‌ها، تابع‌ها و مسیرها با شمارهٔ خط) و <code>SETTINGS-DEFAULTS.json</code> (۸۱ تنظیم) را بدهید. مستندات فارسی در <code>ariagh-nazargive/docs/</code>: <code>README-fa.md</code>، <code>GUIDE-CUSTOMERS.md</code>، <code>GUIDE-GROWTH.md</code>، <code>ARCHITECTURE.md</code>، <code>API.md</code>، <code>LIMITATIONS.md</code>.</p>
+  </div>
+
+  <div class="grid2" style="margin-bottom:16px">
+    <div class="card">
+      <h2>نظرسنجی سفارش</h2>
+      <ul>
+        <li>وقتی سفارش به وضعیت هدف رسید، برای خریدار پیامک دعوت به ثبت نظر می‌رود.</li>
+        <li>لینک امن مخصوص همان سفارش است و ورود نمی‌خواهد (صفحهٔ <code>/order-review/</code>).</li>
+        <li>نظر به‌صورت نظر بومی ووکامرس با نشان «خریدار تأییدشده» ثبت می‌شود.</li>
+        <li>جایزهٔ اختیاری (ثابت یا قرعه‌کشی وزنی، کوپن واقعی)، برای هر سفارش حداکثر یک بار.</li>
+        <li>ویجت المنتور و شورت‌کد <code>[ariagh_nazargive_review_form]</code>.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>مدیریت مشتریان (CRM)</h2>
+      <ul>
+        <li>همهٔ سفارش‌ها و همهٔ کاربران، از جمله سوابق پیش از نصب.</li>
+        <li>پروندهٔ ۸ زبانه‌ای هر مشتری: خلاصه، سفارش‌ها، نظرها، ارتباطات، پاداش‌ها، یادداشت و پیگیری، خط زمانی، اطلاعات و دسترسی.</li>
+        <li>برچسب (تکی و گروهی)، یادداشت و پیگیری.</li>
+        <li>تحلیل RFM، خطر ریزش، دوباره‌فعال‌شدن و رشد، با دلیل قابل‌خواندن.</li>
+        <li>صندوق ارتباطات، تحلیل اثربخشی پاداش، گزارش دوره‌ای و گردش‌کار شرطی.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>نصب</h2>
+    <p>پیش‌نیاز: وردپرس ۶+، PHP 7.4+، ووکامرس ۷+، MySQL/MariaDB (InnoDB)، افزونهٔ PHP <code>sodium</code> یا <code>openssl</code>، و HTTPS.</p>
+    <ol class="steps">
+      <li><span class="path">افزونه‌ها ← افزودن ← بارگذاری</span> ← <code>ariagh-nazargive-2.0.1.zip</code> ← فعال‌سازی. برای به‌روزرسانی: «جایگزینی نسخهٔ فعلی» (چیزی از داده‌های قبلی پاک نمی‌شود).</li>
+      <li>با فعال‌سازی: جدول‌ها ساخته می‌شوند، مجوزها به «مدیر کل» و «مدیر فروشگاه» داده می‌شود، صفحهٔ <code>/order-review/</code> ساخته می‌شود و «بازسازی سوابق» در پس‌زمینه شروع می‌شود.</li>
+      <li>منوی «مدیریت پیشرفته مشتریان» ظاهر می‌شود. پیشرفت بازسازی در <span class="path">عیب‌یابی ← هویت و سوابق</span> دیده می‌شود.</li>
+    </ol>
+    <div class="note">بازسازی سوابق هیچ پیامک، جایزه یا گردش‌کاری اجرا نمی‌کند و اگر متوقف شود از همان نقطه ادامه می‌دهد.</div>
+  </div>
+
+  <div class="card">
+    <h2>راه‌اندازی گام‌به‌گام</h2>
+    <ol class="steps">
+      <li><b>اتصال پیامک:</b> پنل پیامک را انتخاب کنید (۲۶ پنل، از جمله فراز اس‌ام‌اس؛ اطلاعات ورود در تب رمزها). <b>اول «حالت شبیه‌سازی» را روشن نگه دارید</b> و فقط بعد از بررسی خاموشش کنید.</li>
+      <li><b>تنظیمات ← تحلیل مشتری:</b> وضعیت‌های «خرید معتبر» (پیش‌فرض: در حال انجام، تکمیل‌شده)، پنجرهٔ RFM، آستانه‌های ریزش و رشد، و پنجرهٔ انتساب پاداش.</li>
+      <li><b>تنظیمات ← گزارش و اتوماسیون:</b> زمان‌بندی گزارش‌ها، سقف روزانه و فاصلهٔ استراحت گردش‌کار برای هر مشتری، و کلید <b>توقف اضطراری همهٔ گردش‌کارها</b>.</li>
+      <li><b>برچسب‌ها:</b> در <span class="path">ارتباط و رشد ← برچسب‌ها</span> بسازید.</li>
+      <li><b>گردش‌کار:</b> از یکی از الگوهای آماده شروع کنید («پیگیری خرید دوم»، «یادآوری مشتری در معرض ریزش»، «اعلان داخلی مشتری دوباره‌فعال‌شده»؛ هر سه غیرفعال ساخته می‌شوند). در ویرایشگر «اجرای آزمایشی» بگیرید و فقط بعد از بررسی «انتشار» و «فعال‌سازی» کنید.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>مفاهیم کلیدی</h2>
+    <h3>هویت مشتری (ادغام)</h3>
+    <ul>
+      <li>سفارش با حساب کاربری ← همیشه به پروندهٔ همان حساب.</li>
+      <li>دو سفارش مهمان با تلفن <b>و</b> ایمیل یکسان ← یک پرونده.</li>
+      <li>تطابق فقط تلفن یا فقط ایمیل ← ادغام خودکار <b>نمی‌شود</b> و به صف «بررسی هویت» می‌رود؛ نام مشابه هرگز دلیل ادغام نیست.</li>
+      <li>ادغام، جداسازی و جابه‌جایی سفارش همیشه با «دلیل» ثبت می‌شوند و قابل برگشت‌اند.</li>
+    </ul>
+    <h3>RFM</h3>
+    <p>از خریدهای معتبر ۳۶۵ روز اخیر: <b>R</b> تازگی (روز از آخرین خرید)، <b>F</b> تعداد خرید، <b>M</b> جمع مبلغ خالص. هر محور ۱ تا ۵ امتیاز می‌گیرد و مشتری در گروه‌هایی مثل «وفادار»، «تازه‌وارد» و «فعال» قرار می‌گیرد.</p>
+    <h3>ریزش و رشد</h3>
+    <p>برای مشتری با دست‌کم ۳ خرید، فاصلهٔ معمول خرید خودش مبنا است؛ وقتی از آن خیلی بگذرد «در معرض ریزش» می‌شود. کاربر بدون خرید هرگز «ازدست‌رفته» حساب نمی‌شود.</p>
+    <h3>پیامک</h3>
+    <p>قواعد لغو اشتراک، ساعت سکوت و سقف پیام هر شماره روی همهٔ پیامک‌ها (دعوت، یادآوری، دستی و گردش‌کار) اعمال می‌شود. «پذیرفته‌شده» یعنی سامانهٔ پیامک پذیرفته، نه تحویل به گوشی. پیامک فقط ارسالی است و پاسخ ورودی ندارد.</p>
+  </div>
+
+  <div class="card">
+    <h2>نکته‌های مهم</h2>
+    <div class="note danger">به مشتری واقعی پیامک آزمایشی نفرستید. تست‌ها را با «حالت شبیه‌سازی پیامک» و ترجیحاً روی سایت آزمایشی (staging) انجام دهید.</div>
+    <ul>
+      <li>برای دقت گزارش‌ها و گردش‌کارهای زمان‌دار، کرون واقعی سرور بسازید و در <code>wp-config.php</code> بگذارید <code>define( 'DISABLE_WP_CRON', true );</code>
+        <div class="cmd"><code>* * * * * wget -q -O - https://benlifood.ir/wp-cron.php?doing_wp_cron &gt;/dev/null 2&gt;&amp;1</code><button class="copy">کپی</button></div></li>
+      <li>دسترسی‌ها با ۱۱ مجوز اختصاصی کنترل می‌شود؛ مثلاً بدون مجوز «دیدن اطلاعات تماس» شمارهٔ مشتری پوشانده می‌شود.</li>
+      <li>با حذف افزونه داده‌ها فقط وقتی پاک می‌شوند که «تنظیمات ← نمایش و داده ← حذف کامل داده‌ها» روشن باشد؛ نظرها، کوپن‌ها، سفارش‌ها و کاربران هرگز حذف نمی‌شوند.</li>
+      <li>شناسه‌های فنی (نامک، فضای نام، پیشوند جدول‌ها، مسیر REST، شورت‌کد) را هرگز تغییر ندهید؛ لینک‌های پیامک قبلی به آن‌ها وابسته‌اند.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= DEH.OM ================= -->
+<section class="tab" id="tab-dehom" role="tabpanel">
+  <div class="head">
+    <div class="big"><img src="https://www.google.com/s2/favicons?domain=deh.om&sz=128" alt="" onerror="this.replaceWith('DO')"></div>
+    <div>
+      <h1>سایت deh.om</h1>
+      <p>سایت deh.om.</p>
+      <div class="badges"><a class="badge acc" href="https://deh.om" target="_blank" rel="noopener" style="text-decoration:none">باز کردن سایت ↗</a></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>قدم بعدی</h2>
+    <div class="note warn"><b>کار بعدی روی این سایت: اضافه کردن بخش مقالات (وبلاگ).</b></div>
+    <ul>
+      <li>بخش مقالات باید به سایت اضافه شود: صفحهٔ آرشیو مقاله‌ها، صفحهٔ تک‌مقاله و لینک آن در منو.</li>
+      <li>برای تولید محتوا می‌توانید از افزونهٔ <a href="#aiwriter">AI Writer</a> و برای سئو از <a href="#seolity">SEOlity</a> استفاده کنید؛ همان روشی که روی benlifood.ir کار می‌کند.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= SOGAND ================= -->
+<section class="tab" id="tab-sogand" role="tabpanel">
+  <div class="head">
+    <div class="big"><img src="https://www.google.com/s2/favicons?domain=sogandjewel.com&sz=128" alt="" onerror="this.replaceWith('SJ')"></div>
+    <div>
+      <h1>سایت sogandjewel.com</h1>
+      <p>سایت سوگند جواهر. سورس کامل مخزن در دو فایل فشرده ذخیره شده است.</p>
+      <div class="badges"><a class="badge acc" href="https://sogandjewel.com" target="_blank" rel="noopener" style="text-decoration:none">باز کردن سایت ↗</a></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>فایل‌های دانلودی</h2>
+    <div class="dl-list">
+      <div class="dl"><div class="ft">rar</div><div class="meta"><b>sogand-repo-part1.rar</b><span>بخش اول سورس مخزن سایت</span></div><a class="btn" href="https://github.com/ariaghasemihistory/ariaghasemi-history/raw/main/sogand-repo-part1.rar">دانلود</a></div>
+      <div class="dl"><div class="ft">rar</div><div class="meta"><b>sogand-repo-part2.rar</b><span>بخش دوم سورس مخزن سایت</span></div><a class="btn" href="https://github.com/ariaghasemihistory/ariaghasemi-history/raw/main/sogand-repo-part2.rar">دانلود</a></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>باز کردن فایل‌ها</h2>
+    <ol class="steps">
+      <li>هر دو فایل را دانلود کنید و کنار هم در یک پوشه بگذارید.</li>
+      <li>با WinRAR یا 7-Zip، فایل <code>sogand-repo-part1.rar</code> را باز کنید (Extract). اگر دو فایل جدا از هم فشرده شده باشند، part2 را هم در همان پوشه باز کنید.</li>
+      <li>داخل پوشهٔ استخراج‌شده، اول فایل‌های README / مستندات پروژه را بخوانید و بعد کار را ادامه دهید.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= AREZOO ================= -->
+<section class="tab" id="tab-arezoo" role="tabpanel">
+  <div class="head">
+    <div class="big"><img src="https://www.google.com/s2/favicons?domain=arezooyousefi.com&sz=128" alt="" onerror="this.replaceWith('AY')"></div>
+    <div>
+      <h1>سایت arezooyousefi.com</h1>
+      <p>سایت نمونه‌کار طراحی جواهر آرزو یوسفی؛ وردپرس با المنتور (صاحب سایت المنتور پرو دارد). از دو بسته ساخته شده: قالب «Arezoo» و افزونهٔ «Arezoo Core». تقریباً همهٔ کارها داخل افزونه است و قالب فقط پوسته است.</p>
+      <div class="badges"><span class="badge acc">نسخه 1.5.1</span><span class="badge">Elementor</span><a class="badge" href="https://arezooyousefi.com" target="_blank" rel="noopener" style="text-decoration:none">باز کردن سایت ↗</a></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>فایل‌های دانلودی</h2>
+    <div class="dl-list">
+      <div class="dl"><div class="ft">zip</div><div class="meta"><b>arezoo-core-1.5.1.zip</b><span>افزونهٔ Arezoo Core</span></div><a class="btn" href="https://github.com/ariaghasemihistory/ariaghasemi-history/raw/main/arezoo-core-1.5.1.zip">دانلود</a></div>
+      <div class="dl"><div class="ft">zip</div><div class="meta"><b>arezoo-theme-1.5.1.zip</b><span>قالب Arezoo</span></div><a class="btn" href="https://github.com/ariaghasemihistory/ariaghasemi-history/raw/main/arezoo-theme-1.5.1.zip">دانلود</a></div>
+      <div class="dl"><div class="ft">zip</div><div class="meta"><b>wp-elementor-studio-skill.zip</b><span>اسکیل یا پرامپت مادر برای ساختن قالب و افزونه‌های مشابه</span></div><a class="btn" href="https://github.com/ariaghasemihistory/ariaghasemi-history/raw/main/wp-elementor-studio-skill.zip">دانلود</a></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>کد کجاست؟</h2>
+    <p>مخزن گیت‌هاب <a href="https://github.com/backupclaudeprojects/jewelyarezu/tree/claude/compassionate-meitner-i6amix">backupclaudeprojects/jewelyarezu</a>، شاخهٔ <code>claude/compassionate-meitner-i6amix</code></p>
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th>مسیر</th><th>محتوا</th></tr></thead>
+      <tbody>
+        <tr><td><code>wordpress/arezoo</code></td><td>قالب</td></tr>
+        <tr><td><code>wordpress/arezoo-core</code></td><td>افزونه</td></tr>
+        <tr><td><code>dist/</code></td><td>zipهای نصبی</td></tr>
+        <tr><td><code>wordpress/arezoo-core/docs/</code></td><td>راهنمای فارسی ویرایش</td></tr>
+        <tr><td><code>docs/v1.4</code>، <code>docs/v1.5</code>، <code>docs/hero-tests</code></td><td>اسکرین‌شات‌های تست</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="card">
+    <h2>نصب و به‌روزرسانی</h2>
+    <ol class="steps">
+      <li><span class="path">وردپرس ← افزونه‌ها ← افزودن ← بارگذاری</span> zip ← «جایگزینی نسخهٔ فعلی». قالب هم به همین شکل (<span class="path">نمایش ← پوسته‌ها ← افزودن</span>).</li>
+      <li>بعد از نصب: <span class="path">المنتور ← ابزارها</span> ← «بازسازی CSS»، سپس پاک کردن کش.</li>
+    </ol>
+    <div class="note danger"><b>قانون اصلی:</b> به‌روزرسانی هیچ ویرایشی را ریست نمی‌کند و فقط ویژگی اضافه می‌کند. صاحب سایت هیرو و فوتر را دستی ویرایش کرده و قاصدک‌ها را خودش اضافه کرده است. <b>هرگز صفحه‌ها را بازنویسی نکنید و پیش‌فرض کنترل‌های موجود را عوض نکنید</b>، چون المنتور مقدارهای پیش‌فرض را ذخیره نمی‌کند و سایت بی‌صدا تغییر می‌کند. شماره تلفن هم هیچ‌جا در کد نیست.</div>
+  </div>
+
+  <div class="card">
+    <h2>منوی «آرزو» در پیشخوان</h2>
+    <ul>
+      <li><b>راه‌اندازی:</b> ساخت کامل سایت با یک کلیک. روی سایت خالی خودکار انجام می‌شود.</li>
+      <li><b>تم‌های رنگی:</b> ۹۶ تم که فقط رنگ‌های سراسری را عوض می‌کنند.</li>
+      <li><b>دموها:</b> چند طرح برای هر بخش (هدر، هیرو، آرشیو، تک‌اثر، درباره، فوتر و…). دکمهٔ «اعمال» قبلش پشتیبان می‌گیرد و «بازگردانی» نسخهٔ قبلی را برمی‌گرداند.</li>
+      <li><b>دسته‌بندی‌ها</b></li>
+      <li><b>تنظیمات:</b>
+        <ul>
+          <li>برند و فهرست شبکه‌های اجتماعی (افزودن، حذف، مرتب‌سازی و آیکن سفارشی). همین فهرست در هدر، فوتر، داک پایین و صفحهٔ تماس استفاده می‌شود.</li>
+          <li>پس‌زمینهٔ اسکچ.</li>
+          <li>ظاهر آثار: کلید روشن/خاموش کالکشن‌ها و تنظیمات سراسری هاله.</li>
+        </ul>
+      </li>
+      <li><b>آثار:</b> نوع محتوای <code>ay_work</code> با تاکسونومی‌های Collection و Type. هر اثر گالری، «توضیح کوتاه» و باکس «رنگ‌های این اثر در سایت» دارد (هاله، درخشش hover، خط نقره‌ای، پس‌زمینهٔ آبرنگی) با پیش‌نمایش زنده. اولین عکس گالری خودکار تصویر شاخص می‌شود.</li>
+      <li><b>پرده و افکت‌ها:</b> گذار بین صفحه‌ها با ۱۲ سبک؛ پیش‌فرض شیشهٔ مات است.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>ویجت‌های المنتور <span class="n">دستهٔ «آرزو»</span></h2>
+    <h3>هیرو</h3>
+    <ul>
+      <li>WebGL متحرک با سه عکس جدا: عریض، تبلت و موبایل.</li>
+      <li>«جعبهٔ امن» که نمی‌گذارد تیتر روی گردنبند بیفتد.</li>
+      <li>عناصر شناور (قاصدک) با گزینهٔ «برای کدام عکس»، ناحیه‌های متحرک و کلید «حرکت در موبایل».</li>
+    </ul>
+    <h3>فهرست آثار</h3>
+    <p>اسکرول افقی، آرشیو با فیلتر Type، و آثار مرتبط.</p>
+    <h3>کارت‌های روی‌هم</h3>
+    <ul>
+      <li>دو حالت: گالری، یا یک عکس همراه متن.</li>
+      <li>منبع داده: دستی، کوئری یا دسته.</li>
+      <li>بازنویسی متن هر اثر داخل خود ویجت.</li>
+      <li>شکل قاب عکس در موبایل، و کلید «روی‌هم افتادن در موبایل».</li>
+    </ul>
+    <h3>صفحهٔ تک‌اثر</h3>
+    <p>گالری، مشخصات، مسیر صفحه (breadcrumb) و پس‌زمینهٔ آبرنگی.</p>
+    <h3>بقیه</h3>
+    <ul>
+      <li>فرآیند طراحی با قاب چسبان (کلید <code>pr_pin</code>) و داستان یا درباره (<code>sy_pin</code>).</li>
+      <li>موشن‌های SVG طراحی جواهر.</li>
+      <li>مدارک و افتخارات: باز شدن و دانلود فایل.</li>
+      <li>تماس، داک پایین صفحه (لینک‌ها و آیکن‌های قابل ویرایش، پنهان کردن برای هر دستگاه)، لوگو و منو.</li>
+    </ul>
+    <h3>تب «پیشرفته» همهٔ ویجت‌ها</h3>
+    <p>شیشه، عمق سه‌بعدی، ورود با اسکرول، هاله، حرکت حلقه‌ای، پارالاکس، چسبان، افکت متن و عکس، نور گذرا و خط پیشرفت. کانتینرها هم نوار شناور، پس‌زمینهٔ اسکچ و تایم‌لاین دارند. <b>همه پیش‌فرض خاموش‌اند.</b></p>
+    <h3>قالب‌ها</h3>
+    <p>هدر، فوتر و قالب تک‌اثر بدون المنتور پرو کار می‌کنند. اگر Theme Builder پرو برای آن بخش شرط داشته باشد، پرو اولویت دارد.</p>
+  </div>
+
+  <div class="card">
+    <h2>تاریخچهٔ نسخه‌ها</h2>
+    <ul class="tl">
+      <li><b>1.5.1</b> حرکت قاصدک‌ها روی آیپد و گوشی، قاب عمودی عکس در موبایل.</li>
+      <li><b>1.5</b> شبکه‌های اجتماعی مرکزی، داک قابل ویرایش، حالت ۲ کارت‌های روی‌هم، کلید کالکشن‌ها.</li>
+      <li><b>1.4.1</b> رفع تداخل کلید چسبان با المنتور پرو.</li>
+      <li><b>1.4</b> رنگ اختصاصی هر اثر، و تضمین اینکه به‌روزرسانی چیزی را ریست نکند.</li>
+      <li><b>1.3</b> عکس‌های جدید هیرو، تست روی ۳۶ اندازه.</li>
+      <li><b>1.2</b> عکس‌های ریسپانسیو هیرو، لوگوی جدید، ویجت مدارک.</li>
+      <li><b>1.1</b> پردهٔ صفحه، داک، جلوه‌های کارت، دموهای درباره، پس‌زمینهٔ اسکچ.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= BENLIFOOD ================= -->
+<section class="tab" id="tab-benlifood" role="tabpanel">
+  <div class="head">
+    <div class="big"><img src="https://www.google.com/s2/favicons?domain=benlifood.ir&sz=128" alt="" onerror="this.replaceWith('BF')"></div>
+    <div>
+      <h1>کارهایی که در بن‌لی‌فود انجام شده</h1>
+      <p>خلاصهٔ کارهای انجام‌شده روی benlifood.ir و ابزارهایی که برای سایت ساخته شد.</p>
+      <div class="badges"><a class="badge acc" href="https://benlifood.ir" target="_blank" rel="noopener" style="text-decoration:none">benlifood.ir ↗</a></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>ابزارهایی که برای سایت ساخته شد</h2>
+    <div class="tiles">
+      <button class="tile" data-go="seolity"><span class="tt"><span class="ti">SE</span>SEOlity</span><p>سئو با هوش مصنوعی: مسیر رتبهٔ ۱، پایشگر ۴۰۴، ریدایرکت‌ها، قوانین سایت، اتصال سرچ کنسول</p></button>
+      <button class="tile" data-go="aiwriter"><span class="tt"><span class="ti">AI</span>AI Writer</span><p>تولید خودکار مقاله و تصویر شاخص، تحلیل سایت، ادغام مقالات تکراری</p></button>
+      <button class="tile" data-go="becharkhoon"><span class="tt"><span class="ti">BC</span>بچرخون</span><p>گردونهٔ شانس مناسبتی با اتصال پیامکی</p></button>
+      <button class="tile" data-go="visitor"><span class="tt"><span class="ti">VI</span>Visitor</span><p>افزونهٔ Visitor</p></button>
+      <button class="tile" data-go="woodigi"><span class="tt"><span class="ti">WD</span>وودیجی</span><p>اتصال محصولات سایت به دیجی‌کالا با کد SKU</p></button>
+      <button class="tile" data-go="nazargive"><span class="tt"><span class="ti">NG</span>مدیریت مشتریان</span><p>پروندهٔ مشتری، تحلیل RFM و ریزش، نظرسنجی سفارش با پیامک</p></button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>کارهایی که با این ابزارها روی سایت انجام شد</h2>
+    <ul>
+      <li><b>سئو (SEOlity):</b> نصب و اتصال به سرچ کنسول، هوش مصنوعی اشتراکی (Claude و ChatGPT از طریق GitHub Actions)، تعریف قوانین سایت برای جلوگیری از رقابت صفحه‌ها سر یک کلمهٔ کلیدی، پایش ۴۰۴ و مدیریت ریدایرکت‌ها و زنجیره‌ها داخل رنک‌مث.</li>
+      <li><b>تولید محتوا (AI Writer):</b> نوشتن خودکار مقالهٔ سئو با لینک محصولات ووکامرس و لینک داخلی، ساخت تصویر شاخص با عکس واقعی محصولات، تحلیل سایت و رقبا و برنامهٔ محتوا، و ادغام مقاله‌های تکراری با ریدایرکت ۳۰۱.</li>
+      <li><b>کمپین‌ها (بچرخون):</b> گردونهٔ شانس مناسبتی با ارسال پیامک از پنل فراز اس‌ام‌اس.</li>
+      <li><b>دیجی‌کالا (وودیجی):</b> اتصال سایت به پنل فروشندگان دیجی‌کالا با Open API؛ لینک محصولات با کد SKU و همگام‌سازی خودکار قیمت و موجودی.</li>
+      <li><b>مشتریان (مدیریت پیشرفته مشتریان):</b> پروندهٔ همهٔ مشتریان و سفارش‌ها با سوابق قبلی، تحلیل RFM و ریزش، دعوت خریداران به ثبت نظر با پیامک و جایزهٔ اختیاری، و گردش‌کار خودکار.</li>
+      <li><b>آمار بازدید:</b> افزونهٔ Visitor.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>رفع خطای «Redirect error» در سرچ کنسول</h2>
+    <p><b>مشکل:</b> حدود ۲۴ اکتبر مقاله‌ها به ‎/blog/‎ منتقل شدند و از هر مقاله دو نسخه ساخته شد.</p>
+    <ol class="steps">
+      <li>تحلیل شد و برای هر مقاله فقط یک نسخهٔ منتشرشده ماند.</li>
+      <li>نسخه‌های اضافه پیش‌نویس شدند.</li>
+      <li>آدرس‌های قدیمی با ریدایرکت ۳۰۱ (داخل رنک‌مث) به نسخهٔ اصلی رفتند.</li>
+      <li>روی سایت زنده بررسی شد.</li>
+    </ol>
+    <ul>
+      <li>جدول کامل مقاله‌ها ساخته شد (فایل CSV) تا تکراری‌ها پیدا شوند — <a href="https://github.com/benlifoodplugindata/seolity-hub/raw/main/downloads/benlifood-articles-2026-11-09.csv">دانلود CSV</a>.</li>
+      <li>در سایت ۲۶۷ ریدایرکت فعال هست (اکثراً در رنک‌مث).</li>
+      <li>پایشگر ۴۰۴ آدرس‌های خراب را پیدا و دسته‌بندی کرد و برای هر کدام مقصد ریدایرکت پیشنهاد می‌دهد (صفحهٔ ۴۰۴ داخل SEOlity).</li>
+    </ul>
+  </div>
+
+
+  <div class="card">
+    <h2>نکته‌های فنی سایت</h2>
+    <ul>
+      <li>هاست benlifood اتصال‌های خارجی را بعد از حدود ۱۵ ثانیه قطع می‌کند؛ کارهای سنگین هوش مصنوعی روی کلادفلر یا GitHub Actions انجام می‌شوند.</li>
+      <li>موتور «مستقیم روی سرور» AI Writer روی این هاست کار نمی‌کند.</li>
+      <li>سئوی سایت با رنک‌مث است و ریدایرکت‌ها داخل رنک‌مث ساخته می‌شوند.</li>
+      <li>دسترسی پیشخوان وردپرس، سی‌پنل، یکتانت و پنل پیامک در <a href="#vault">تب رمزها</a> است.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= VAULT ================= -->
+<section class="tab" id="tab-vault" role="tabpanel">
+  <div class="head">
+    <div class="big">🔒</div>
+    <div>
+      <h1>رمزها و گیت‌هاب‌ها</h1>
+      <p>حساب‌ها و رمزها رمزنگاری شده‌اند (AES-256) و فقط با رمز باز کردن نمایش داده می‌شوند. این صفحه عمومی است، پس رمزها هرگز به‌صورت متن ساده در آن نیستند.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>حساب‌ها و مخزن‌های گیت‌هاب</h2>
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th>حساب / مخزن</th><th>کاربرد</th></tr></thead>
+      <tbody>
+        <tr><td><a class="mono" href="https://github.com/ariaghasemihistory/ariaghasemi-history">ariaghasemihistory/ariaghasemi-history</a></td><td>همهٔ فایل‌های دانلودی (خصوصی)</td></tr>
+        <tr><td><a class="mono" href="https://github.com/benlifoodplugindata">benlifoodplugindata</a></td><td>حساب اصلی افزونه‌ها (SEOlity و AI Writer)</td></tr>
+        <tr><td><a class="mono" href="https://github.com/benlifoodplugindata/seolity-hub">benlifoodplugindata/seolity-hub</a></td><td>کد، مستندات و بکاپ SEOlity (خصوصی)</td></tr>
+        <tr><td><a class="mono" href="https://github.com/benlifoodplugindata/aria-ai-runner">benlifoodplugindata/aria-ai-runner</a></td><td>اجراکنندهٔ AI Writer</td></tr>
+        <tr><td><span class="mono">benlifoodplugindata/seolity-runner · seolity-runner-data · seolity-knowledge · seolity-data · seolity-ai</span></td><td>مخزن‌های کاری SEOlity — دستی تغییر ندهید</td></tr>
+        <tr><td><a class="mono" href="https://github.com/backupclaudeprojects">backupclaudeprojects</a></td><td>بکاپ پروژه‌ها: <code>jewelyarezu</code> (سایت آرزو) و نسخهٔ قدیمی <code>SEOlity</code></td></tr>
+        <tr><td><span class="mono">benlifoodaiwriter</span></td><td>حساب قدیمی، کنار گذاشته شد</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="card lock" id="lockCard">
+    <h2>باز کردن رمزها</h2>
+    <p>رمز باز کردن را وارد کنید.</p>
+    <form id="unlockForm" autocomplete="off">
+      <input type="password" id="vaultPass" placeholder="رمز باز کردن" aria-label="رمز باز کردن" autocomplete="off">
+      <button class="btn" type="submit" id="unlockBtn">باز کردن</button>
+    </form>
+    <div class="err" id="vaultErr" role="alert"></div>
+  </div>
+
+  <div id="vaultOut" class="hidden">
+    <div class="card">
+      <h2>حساب‌ها و رمزها <button class="copy" id="lockAgain" type="button" style="margin-inline-start:auto">قفل دوباره</button></h2>
+      <div class="acc-list" id="accList"></div>
+    </div>
+    <div class="card">
+      <h2>فایل‌های فقط برای مالک</h2>
+      <div class="dl-list" id="ownerFiles"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<script>
+// Encrypted vault: AES-GCM 256, key from PBKDF2-SHA256. Generate with vault-tool.html.
+const VAULT = {"v":1,"it":310000,"s":"W3Ob7TtKHJD1gR5y8qajgQ==","i":"N9anxd1hSpJafkKC","c":"mpVyoJWjXCvtnEzMJFyHqC5x4ecH6fbzINzgS0q9UK83bSorEzblzeHoTobgn2aJLjt9i4IJ3nPlYiBQey+/k0mrGmJt5i77VT/uYb65/8rzs2X8ETztefynINYLVVE31AufBRNzo40J3ABobPXyK7C/7S8Nnlcf0NvYYqZ2naSEUewekaaJW4ptLe5cotg0FplFykTzDIIwZ2MuywFnd+GslUYoe9fQ2jkC7baiTsN1URKlWgf8L6b93QVtwNLNHDTaAEaIqxiB6zc47LL7kp4t7EonY9WbnCSG3unmEkUTzdmS8PtKjeatof0equLT6cxuuKQAcl3Epdh+kO/WjeYdxQgpmtg8O1Zu5y4ux0e2S7AgftlghWD+/QEtLP8uyZ9z79FoVNPEmaXMWz/VU87eXItuk8EQw0FQ0uJHIK0mAgtv3yc+nPU38TPkCjVhUGPjf/n+qoI4hjUKl5Bx2cbOMxV/TvnrsWZ2Z6UfnsOq0OEwqwkyCm1UQGOfcM0wbo+04j5P6++ENuMDsvHTStHLOjVmD413bdIZaYZZopb/g9IFm69DU2C9/FsqKtcsWp7MPVU+lCs42aP1fbpJrEmBaSbW6vP2t5/TX+FC5Mx331Ti3BXyAm7iE0Oxayi9YZXn7u9D51wcUCl/cloN9wKc+2ocwZmTH0zo9kxU/YfzoS1aB5D5wb2gUjt3p4QxnIFrFeWkddtOiVp57HV7ol0FQOZZrDKlIIWbTPuR+skKzjBrarOfA4Tkfv49JS9kIhqp5hSyBa+ceHvp+A+6Q2Y1TqjJUh6kgT41MeEjN1HMCJIHZbH7p/TiWQ7FDlo7wdGDcTtOoCGxzcHkWmrNGQBRDOCErcNkwAc7Tb348CsFywoPMlbNHMfGt/XVqZhZQuhvmr1XHPhRvffxWVfWg6gZkc8FLaVNAtONrmWkphw60IIqKrvFaXlSx/2uTgzFlDb0Toqzubx1gTWlJZwa8TXKck6xqv1yP/R3D0K4X7CqKcP3oouvEt/llWr+lvg6s2y4QAShhMkni2EVUPyKmTGI8gisrvnrMhE28Z9E3UbOP7bSSRXO60FdrYUqeFS79KesvyJPE+YYy6I+iECyMR62OzDNMlku6WsAAxEJeMlUf77VtihlH8aX6SCyFBZhtLURHgeibBFgnJUaO1jsOKX/mGEEmuxDmn8oLJwmgAv+SqsuRvG7WTeTXaq3PNJoXv7K/iQz8q0zK8p+0gd3075WH1AN9Roj20JNGpQexvhh7Q9gtiSGQ+OZex3drSV8j1XB57nRSyBCaf0TMuLIRdR3nVrrJ8TTpGMCyeYuZZLJeRzWORFITf1+sT2y/yjA5vCGTsZejhb2fAWYyux6RubLlf5bcqVcNTpSUUM9tD47brfGocZYUxVu4nM66NIEQV9ueMoR4mHuC+TBzg7rYOTAuKKZFD/Ji1Q5KzVS66q7VW0B64GAULSevHkZ621ntJ3fI28mWrfwiZmqZ5uAs3isy4eTrN61pPDuz3HGSMO9wgvcY9huClPjQK6Pk2KQAb8E89bwbx+kkV7M7cmMr1OwSTq2n2NT3jSJb2rYJZJzyfnYK6D7MeYlH2Awg/q2DBAu756MpshOS+bMzdqMF7iRzgX4rjyG4YEv6gvlwTK+ThLtsC7LyrpVHUgCB5lKuK4CvoeIOrOPpm0oJvJa4dtqDfZOdCBJhqXmfSki568LAGmxjJFDdewxzatKjX+E82hK6jzD6LoLKwf4eQdwZBH81ig7yY6ebSTJPFvsBMZkz/7dOJMXYP+hsxbMsSskc8Cyl/0OescxUwXe1vO2tiAUD41GcbB+eJo3epy/01Zd5+Nh4wJdRowYxDhDcyOBOVymz5cQ+U1E+gk4KHisTpu5RDRDARHA52+SwUMhF4kspOyxBmrYD8Zp+eivvFRyG2h0uR3W5AKo2BfiNvUbul7QIet5VfUWmd3/2U1Rxx8WdhwMUjDt6CTh2UOhvu2vI9DoBDIlISGNWDHUMFagLC3Q9UESNoR8W0QIvv3UrzE+CnKAbh3rcu/FMdt381264DACs8LzrGw+dSg977A+GyL0T14GkOG5a91lIKAU1fF5UItVuLnMfgBuv3YCNXSYi9pgUuz01GP+9h1kLuHPIA6bAVl5VRYUK11t5DpYcey3dwkSwkA/V90VqcFdQ51+Nd1eHs5ZEfr1BjEMtzcMjA9/btFq7En17WkLowcN4BlmhJX6rYbi5070LPFutKms2g+kuRxUvIud7u+1nwyRGH602ds6ghTxpNsUUQoZ1h61BWyifA+wmxgfGFKXqEjmzUXXpp/bB+hSV7j8vBhaez4Z76Yr2sPBl/u+2DIQKd3L0w6C643ThFE633JKtF8IAO7e5vOPsLTRdmmHMQfIJUnC/BdzaQMScapPsHe6bA3/Ljq4GnauCPmZLlMEy4a8TWLu6xNBqxT8uZRko9Byt0pDEY19aWKLsKWjOGubAhZxSPA+H6gSWNX0JSfb8CRt5GfjrvgR6EmwIYpjftSdiLHxSoNoEGxewksJ55ZEU1pzPspIBDq4E8i3tXnVorvrfi8iAAQZ7na4e/wQCGPpR7UWpPH1KAkesiWnzAeFPaPjiJt6+ZfO1ZQcJESdn+7eG7/71j++SDY+dDX4AYLevM0RmQ1QBM6qTAnT8dR7tZ3P/7QOop/O0NyfyvBR3RC8UBdrZvAs22UcL2+0z3keqByItB+6HeLJYItOP2ERqSpHOOW5wUvfgDoQc5JicOGW4sAmtpw2hrdWML4GI/0pK/gVCy9E6TVs6WP0IviG1PTPdk5CjdoHap3lw4+nTFDM8UWWlJznz6UljgYe9tsd3PAMCN7l2U5Erta7XGNlsFnaf5SBLVAZ6LPfqmYF2XP0euIAyAIOP4RkGx7+lPrnZyK56V8knzkpoN4TFh/z/Mwd6/yaZPc7pjA/kxBScwlrVyTpkA1iLYkW1CGIf7z3No6mVQ/V9tFZWQLNPGYZ3dDvK/p0eN8W0pSOQXTy1MGghXYRX8eSYUOYlG593gP8Igb7RnFtwNeDoaQAR6LJ67ZzFMhoLxT337LB/I26wBjQyBsW8bID6KmuwtRlKzpyMydcJw8WrRuqQSJ/3A52wk1C/ns2UiEJ3GD7HI3CoqZjMYVxbH9Gv8lGAI+TvzbWLgAwrr7y0EG4bztw5KXx9oNQK4JINs0MVXJ18H4vZhypr9VOU3GE+hLYPE+T0KUZJxbWShtd4UNiI20or24hdba6Rk/ZLNlWy8hv3TVkBfFCD0/fz6QpSuiLJM2ogC6fjm00APwjgQ9gaelKmdGmTNCHX6ufP94pgI2uOtJkTrbWEjWk34q3TM3E0aYm5Dl7"};
+
+(function(){
+  // ---------- theme ----------
+  const root = document.documentElement, tb = document.getElementById('themeBtn');
+  const labels = {auto:'خودکار', light:'روشن', dark:'تیره'};
+  let theme = 'auto';
+  try { theme = localStorage.getItem('ag-theme') || 'auto'; } catch(e){}
+  const applyTheme = () => { if (theme==='auto') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', theme); tb.textContent = labels[theme]; };
+  applyTheme();
+  tb.addEventListener('click', () => { theme = theme==='auto'?'light':theme==='light'?'dark':'auto'; try{localStorage.setItem('ag-theme',theme)}catch(e){} applyTheme(); });
+
+  // ---------- tabs ----------
+  const btns = [...document.querySelectorAll('nav.tabs button[data-tab]')];
+  const ids = btns.map(b => b.dataset.tab);
+  function show(id, push){
+    if (!ids.includes(id)) id = 'home';
+    btns.forEach(b => { const on = b.dataset.tab===id; b.setAttribute('aria-selected', on); b.tabIndex = on?0:-1; });
+    document.querySelectorAll('section.tab').forEach(s => s.classList.toggle('on', s.id==='tab-'+id));
+    if (push && location.hash !== '#'+id) history.pushState(null,'','#'+id);
+    const cur = btns.find(b=>b.dataset.tab===id); if (cur && cur.scrollIntoView && window.innerWidth<=900) cur.scrollIntoView({inline:'center',block:'nearest'});
+    window.scrollTo({top:0});
+  }
+  btns.forEach(b => b.addEventListener('click', () => show(b.dataset.tab, true)));
+  document.addEventListener('click', e => {
+    const g = e.target.closest('[data-go]'); if (g){ show(g.dataset.go, true); return; }
+    const a = e.target.closest('a[href^="#"]'); if (a && ids.includes(a.getAttribute('href').slice(1))){ e.preventDefault(); show(a.getAttribute('href').slice(1), true); }
+  });
+  window.addEventListener('popstate', () => show(location.hash.slice(1)));
+  document.querySelector('nav.tabs').addEventListener('keydown', e => {
+    if (!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)) return;
+    e.preventDefault();
+    const i = btns.findIndex(b=>b.getAttribute('aria-selected')==='true');
+    const d = (e.key==='ArrowDown'||e.key==='ArrowLeft') ? 1 : -1;
+    const n = btns[(i+d+btns.length)%btns.length]; show(n.dataset.tab,true); n.focus();
+  });
+  show(location.hash.slice(1));
+
+  // ---------- copy ----------
+  async function copyText(t, el){
+    try { await navigator.clipboard.writeText(t); }
+    catch(e){ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+    if (el){ const o=el.textContent; el.textContent='کپی شد'; el.classList.add('ok'); setTimeout(()=>{el.textContent=o; el.classList.remove('ok')},1400); }
+  }
+  document.addEventListener('click', e => {
+    const c = e.target.closest('.cmd .copy'); if (!c) return;
+    copyText(c.parentElement.querySelector('code').textContent, c);
+  });
+
+  // ---------- vault ----------
+  const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  async function decrypt(pass){
+    const enc = new TextEncoder();
+    const base = await crypto.subtle.importKey('raw', enc.encode(pass), 'PBKDF2', false, ['deriveKey']);
+    const key = await crypto.subtle.deriveKey({name:'PBKDF2', salt:b64(VAULT.s), iterations:VAULT.it, hash:'SHA-256'}, base, {name:'AES-GCM', length:256}, false, ['decrypt']);
+    const pt = await crypto.subtle.decrypt({name:'AES-GCM', iv:b64(VAULT.i)}, key, b64(VAULT.c));
+    return JSON.parse(new TextDecoder().decode(pt));
+  }
+  const esc = s => String(s??'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function secretRow(k, v, hide){
+    if (!v) return `<div class="row"><span class="k">${k}</span><span style="color:var(--muted)">—</span></div>`;
+    return `<div class="row"><span class="k">${k}</span><span class="secret"><span class="val" data-v="${esc(v)}">${hide?'••••••••':esc(v)}</span>${hide?'<button class="copy" data-act="toggle" type="button">نمایش</button>':''}<button class="copy" data-act="copy" type="button">کپی</button></span></div>`;
+  }
+  function render(data){
+    const list = document.getElementById('accList');
+    list.innerHTML = data.accounts.map(a => `<div class="acc"><div class="t">${esc(a.title)}</div>
+      ${secretRow('نام کاربری', a.user, false)}
+      ${secretRow('رمز', a.pass, true)}
+      ${a.link?`<div class="row"><span class="k">لینک</span><a class="mono" href="${esc(a.link)}" target="_blank" rel="noopener noreferrer">${esc(a.link)}</a></div>`:''}
+      ${a.note?`<div class="nt">${esc(a.note)}</div>`:''}</div>`).join('');
+    document.getElementById('ownerFiles').innerHTML = (data.owner_files||[]).map(f => `<div class="dl"><div class="ft">zip</div><div class="meta"><b>${esc(f.name)}</b><span>${esc(f.desc)}</span></div><a class="btn" href="${esc(f.url)}">دانلود</a></div>`).join('');
+    document.getElementById('lockCard').classList.add('hidden');
+    document.getElementById('vaultOut').classList.remove('hidden');
+  }
+  document.getElementById('accList').addEventListener('click', e => {
+    const b = e.target.closest('button[data-act]'); if (!b) return;
+    const val = b.parentElement.querySelector('.val');
+    if (b.dataset.act==='copy') copyText(val.dataset.v, b);
+    else { const shown = b.textContent==='پنهان'; val.textContent = shown?'••••••••':val.dataset.v; b.textContent = shown?'نمایش':'پنهان'; }
+  });
+  document.getElementById('unlockForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const p = document.getElementById('vaultPass').value.trim(), err = document.getElementById('vaultErr'), btn = document.getElementById('unlockBtn');
+    err.textContent = '';
+    if (!p) { err.textContent = 'رمز را وارد کنید.'; return; }
+    if (!window.crypto || !crypto.subtle) { err.textContent = 'مرورگر از رمزگشایی پشتیبانی نمی‌کند (صفحه باید با https باز شود).'; return; }
+    btn.textContent = '...'; btn.style.pointerEvents='none';
+    try { render(await decrypt(p)); document.getElementById('vaultPass').value=''; }
+    catch(x){ err.textContent = 'رمز اشتباه است.'; }
+    finally { btn.textContent = 'باز کردن'; btn.style.pointerEvents=''; }
+  });
+  document.getElementById('lockAgain').addEventListener('click', () => {
+    document.getElementById('accList').innerHTML=''; document.getElementById('ownerFiles').innerHTML='';
+    document.getElementById('vaultOut').classList.add('hidden'); document.getElementById('lockCard').classList.remove('hidden');
+  });
+})();
+</script>
+</body>
+</html>
